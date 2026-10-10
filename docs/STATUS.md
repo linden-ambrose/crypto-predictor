@@ -105,3 +105,20 @@ Required input: backbone repository/checkpoint identifier, revision,
 precision/format, and pilot exchange/quote/asset universe/date range or
 small local dataset. GPU probe additionally requires functioning driver
 and a measured VRAM report; no automatic driver repair is authorized.
+
+## Milestone B started: bounded real pilot and read-only GPU diagnosis
+
+From 60c7bbe. Shared interfaces in pilot_contracts.py, explicit seconds UTC.
+Four completed worker threads will be reused, never more than four active
+subagents excluding overseer. New worktrees pilot-data, pilot-baselines,
+pilot-gpu, pilot-qa isolate this milestone. Exclusive ownership:
+data coinbase.py/real_features.py/docs/DATA_PILOT.md; baselines
+real_baselines.py/docs/BASELINES_PILOT.md; systems scripts/gpu_diagnose.py,
+scripts/gpu_probe.py/docs/GPU_DIAGNOSIS.md; QA tests/test_real*.py,
+tests/verify_real_metrics.py/docs/QA_PILOT.md. Overseer owns contracts,
+pilot CLI/config, integration, README, STATUS. GPU lock remains main .gpu.lock.
+Budget: ~250 public hourly requests across two selected assets, <=1 request/s;
+CPU workers one thread and <2GiB; no large models, no full training/tuning.
+Normal-terminal nvidia-smi comparison requested asynchronously. CPU pilot
+proceeds independently. Historical information availability uses an explicit
+60-second post-close assumption, not recovered publication history.
