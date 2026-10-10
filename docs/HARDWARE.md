@@ -1,6 +1,9 @@
 # Hardware and local environment
 
-Inspected 2026-10-10. These are observations, not a training feasibility claim.
+Initial sandbox inspection on 2026-10-10. The GPU failure below was later
+identified as sandbox device visibility: approved host nvidia-smi succeeded.
+See [GPU_DIAGNOSIS.md](GPU_DIAGNOSIS.md) for exact comparisons and current
+readiness evidence. These observations are not large-model feasibility claims.
 
 | Item | Finding |
 |---|---|
@@ -12,7 +15,7 @@ Inspected 2026-10-10. These are observations, not a training feasibility claim.
 | Disk | Project filesystem 916 GiB total, approximately 795 GiB available |
 | System Python | 3.12.3; no torch or numpy importable in system interpreter |
 | CUDA toolkit | No `nvcc` on PATH; no CUDA directory observed in `/usr/local`; toolkit version unverified |
-| Installed driver packages | NVIDIA 595.91.07 components and older 580.173.02 components coexist; no diagnosis or changes attempted |
+| Installed driver packages | Initial package listing included 595.91.07 and 580.173.02; later status audit found 595 installed and 580 residual config-files |
 | Git | 2.43.0 |
 | Codex | codex-cli 0.162.1 |
 | uv | 0.12.23 |
@@ -63,7 +66,8 @@ GPU jobs must remain attached, must not escape the process group, and must retai
 `CRYPTO_GPU_LOCK_FD` while using the GPU (including explicitly passing it to any
 subprocess that continues after its parent). Daemonized jobs are unsupported.
 
-GPU work needs a functioning driver, measured available VRAM, a suitable
-project-local CUDA-enabled PyTorch environment, and the exact backbone
-identifier before any measured memory probe. Driver repair is outside this
-milestone and must not be attempted automatically.
+The approved host context has a functioning driver and measured VRAM.
+The sandbox hides GPU device nodes; use the host context and separate local
+CUDA environment for authorized systems jobs. An external-backbone memory
+probe still requires its exact identifier. No driver repair was needed or
+attempted. See GPU_DIAGNOSIS.md for the bounded small-workload result.
