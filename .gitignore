@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.worktrees/
+data/raw/
+data/processed/
+checkpoints/
+weights/
+runs/

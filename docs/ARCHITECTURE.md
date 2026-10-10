@@ -1,0 +1,605 @@
+# Crypto Prediction Research Architecture
+
+## 1. Objective
+
+Develop and evaluate this pipeline:
+
+Multiscale historical market data
+→ learned numerical embeddings for each asset
+→ cross-asset transformer processing
+→ multi-horizon return and uncertainty forecasts
+→ small portfolio decision model.
+
+Use an existing pretrained model with an approximately 8 GB weight
+footprint on a single GPU with 12 GB VRAM.
+
+“8 GB” refers to storage or memory footprint, not 8 billion parameters.
+Inspect the exact model, precision, and checkpoint format before
+selecting the training configuration.
+
+The pretrained backbone is an experimental hypothesis. Maintain simpler
+baselines and require measurable out-of-sample improvements to justify it.
+
+Priorities:
+1. Prevent temporal leakage and invalid evaluation.
+2. Parallelize independent development and QA.
+3. Run short, informative experiments before expensive training.
+4. Make every result reproducible.
+5. Enforce exclusive access to the GPU.
+
+## 2. Initial Scope
+
+- One exchange and one consistent quote currency.
+- Spot trading with long/cash positions for the first simulator.
+- A small, historically eligible, liquid asset universe.
+- Completed hourly bars as the initial observation grid.
+- UTC timestamps throughout.
+- Initial forecast horizons: 3, 24, and 168 hours.
+- Additional candidate horizons: 12 and 720 hours.
+- 720 hours means 30 elapsed days, not a calendar month.
+- These horizons are experimental choices, not established optima.
+- No live order execution.
+
+Start with synthetic data to validate implementation, then a small
+real-data pilot. Synthetic results are not evidence of predictability.
+
+Separate:
+- Observation time.
+- Actual information availability.
+- Forecast creation time.
+- Earliest executable trade time.
+- Forecast target endpoint.
+
+## 3. Agent Organization
+
+### Overseer
+
+Owns:
+- Project specification.
+- Shared interfaces.
+- Task board and dependency tracking.
+- Integration branch.
+- Experiment selection and promotion.
+- docs/STATUS.md.
+
+Responsibilities:
+- Read this specification before assigning work.
+- Define interfaces before parallel implementation.
+- Delegate bounded tasks with explicit file ownership.
+- Keep independent tasks running concurrently when useful.
+- Resolve conflicts and integrate reviewed changes.
+- Maintain a working end-to-end baseline.
+- Record unsuccessful experiments as well as successful ones.
+- Keep final evaluation data untouched during development.
+- Never reinterpret a failed QA gate as a pass.
+
+The overseer orchestrates six specialist roles. Roles need not all be
+active simultaneously. Respect the configured subagent concurrency cap.
+
+### A. Data and Features Agent
+
+Owns:
+- Data ingestion.
+- Dataset construction.
+- Causal feature engineering.
+
+Deliverables:
+- Immutable raw-data snapshots and provenance.
+- UTC-aligned market observations.
+- Availability timestamps and missingness masks.
+- Point-in-time asset eligibility.
+- Historical peer selection.
+- Training-fold-only preprocessing.
+- Reproducible multiscale feature construction.
+
+Audit:
+- Duplicate and out-of-order observations.
+- Partial candles and stale prices.
+- Venue outages and missing intervals.
+- Listing, delisting, and symbol changes.
+- Unsupported historical coverage.
+- Quote-currency changes or anomalies.
+
+Do not select historical assets using today's liquidity rankings.
+Do not silently convert unavailable observations to observed zeros.
+
+### B. Baselines and Statistics Agent
+
+Owns:
+- Simple forecasting baselines.
+- Statistical comparison utilities.
+
+Deliverables:
+- Zero-return / last-price point baseline.
+- Trailing volatility-conditioned interval baseline.
+- Regularized linear model.
+- CPU tree-based model.
+- Small attention model when justified.
+- Horizon-specific performance comparisons.
+- Paired, time-block-based uncertainty estimates.
+
+Use equivalent inputs, availability rules, targets, and splits for
+comparisons. Distinguish improvements due to features from improvements
+due to model architecture.
+
+### C. Model and Representation Agent
+
+Owns:
+- Numerical encoders.
+- Backbone integration.
+- Prediction heads.
+- Forecasting losses.
+
+Deliverables:
+- Linear projection encoder.
+- Small nonlinear encoder alternative.
+- One-token-per-asset implementation.
+- Multiple-timescale-token alternative.
+- Numerical-input-compatible backbone wrapper.
+- Frozen-backbone and adapter-tuned configurations.
+- Small-model alternative with matching interfaces.
+
+For a causal backbone, append asset query/readout tokens after the
+context tokens so outputs can access all available asset histories.
+Document attention masking and test asset-order sensitivity.
+
+Do not silently replace pretrained causal attention with bidirectional
+attention. Treat that as a separate architectural experiment.
+
+### D. Training and Systems Agent
+
+Owns:
+- Training runner.
+- GPU job queue.
+- Memory profiling.
+- Checkpointing.
+- Experiment logging.
+
+Deliverables:
+- Exclusive GPU worker with a process lock.
+- Complete training-step memory probe.
+- Checkpoint/resume support.
+- Early stopping and bounded run budgets.
+- Seed and configuration handling.
+- OOM diagnostics.
+- Persistence of custom encoder, head, and adapter parameters.
+
+Only this role may launch GPU workloads.
+All worktrees must use the same GPU lock path.
+
+### E. Independent QA Agent
+
+Owns:
+- Tests.
+- Leakage audits.
+- Independent result verification.
+
+Responsibilities:
+- Derive tests from the specification.
+- Review implementations authored by other agents.
+- Check gradients, labels, timestamps, and interval behavior.
+- Reproduce metrics from stored predictions.
+- Verify execution and portfolio accounting.
+- Report blocking correctness findings.
+
+The implementation author must not be its sole reviewer.
+A passing test suite is necessary but does not establish predictive value.
+
+### F. Decision and Backtest Agent
+
+Owns:
+- Forecast-to-position rules.
+- Decision model.
+- Execution simulator.
+- Portfolio evaluation.
+
+Deliverables:
+- Simple cost-aware decision baseline.
+- Small regularized decision model.
+- Long/cash target-weight portfolio simulation.
+- Turnover and exposure controls.
+- Chronological out-of-sample forecast dataset.
+
+Use prices executable after forecast availability.
+Do not assume a fill at the same candle close used to compute features.
+
+Defer derivatives until funding, margin, contract mechanics, liquidation,
+and execution assumptions are explicitly modeled.
+
+## 4. Parallel Development Rules
+
+Use isolated git worktrees for concurrent implementation.
+Use exclusive ownership even within isolated worktrees.
+
+Each task must specify:
+- Hypothesis or implementation objective.
+- Owned files.
+- Required inputs and outputs.
+- Dependencies.
+- Acceptance criteria.
+- CPU, RAM, and GPU requirements.
+- Run or effort budget.
+
+The overseer owns shared interface changes.
+Workers propose interface changes rather than changing them independently.
+
+Create worktrees under .worktrees/ where feasible.
+Do not assume spawning an agent automatically creates isolation.
+Workers must execute commands in their assigned worktree.
+
+Keep datasets and model weights in shared immutable locations.
+Do not copy large data or weights into every worktree.
+
+Limit aggregate CPU threads, data-loader workers, and RAM.
+Do not let every parallel worker allocate all machine resources.
+
+Recommended first wave:
+- Data agent: synthetic fixtures and causal features.
+- Model/baselines agent: small runnable predictor and common interfaces.
+- Systems agent: hardware inspection, environment, logging, GPU lock.
+- QA agent: independent causality and correctness tests.
+
+Activate decision/backtest work once the forecast interface is stable.
+Reuse available concurrency slots as tasks finish.
+
+Task states:
+READY → ASSIGNED → IMPLEMENTED → REVIEWED → INTEGRATED
+
+Experiment states:
+QUEUED → PREFLIGHT → RUNNING → EVALUATED → PROMOTED or REJECTED
+
+## 5. GPU and Memory Policy
+
+A single GPU runs one admitted job at a time.
+
+Development agents should use hosted coding inference or separate
+compute. Any local agent inference using this GPU must share its queue.
+
+Before training, inspect:
+- Exact GPU and available VRAM.
+- Driver and compatible PyTorch/CUDA versions.
+- Model identity and parameter count.
+- Weight precision and checkpoint format.
+- Quantization and numerical embedding support.
+- Supported compute dtypes.
+- CPU RAM and disk capacity.
+
+An 8 GB model does not imply an 8 GB training footprint.
+
+Initial settings:
+- Frozen backbone.
+- Supported weight quantization if necessary.
+- Trainable numerical encoder and output heads.
+- Microbatch size 1.
+- Approximately 16–64 tokens initially.
+- Gradient accumulation.
+- Gradient checkpointing if supported and verified.
+- No generation KV cache during training.
+- Avoid unnecessary vocabulary logits.
+- Add low-rank adapters only after the initial pipeline works.
+
+Run a full forward, backward, and optimizer step.
+Include optimizer initialization and representative maximum inputs.
+
+Record:
+- Peak allocated VRAM.
+- Peak reserved VRAM.
+- Total device memory use.
+- Step time and throughput.
+- Input dimensions and precision.
+
+Leave approximately 1–2 GB of headroom where feasible.
+Use measured feasibility rather than a promised memory estimate.
+
+If a run does not fit:
+1. Reduce microbatch size or token count.
+2. Reduce adapter footprint.
+3. Apply supported lower-bit weight quantization.
+4. Use a smaller backbone.
+5. Consider CPU offload only after measuring its throughput cost.
+
+Record changed configurations as separate runs.
+Do not repeatedly retry the same OOM configuration.
+
+Freezing backbone parameters does not eliminate the need to propagate
+gradients through the backbone when training the input encoder.
+
+Do not detach activations or use no-grad around the backbone if that
+would disconnect the input encoder from the forecasting loss.
+
+Cache backbone outputs only when the entire upstream pipeline,
+backbone, preprocessing, and relevant stochastic behavior are fixed.
+
+## 6. Historical Representation
+
+For each asset, construct a fixed-size multiscale feature vector.
+
+Preserve:
+- Detailed recent observations.
+- Ordered intermediate time buckets.
+- Coarse distant-history summaries.
+- Missingness, history length, and asset age.
+
+Candidate numerical inputs:
+- Log returns and cumulative returns.
+- Relative high/low ranges.
+- Realized volatility.
+- Relative volume.
+- Market and peer returns.
+- UTC time-of-day and day-of-week features.
+
+Use only information available at prediction time.
+Scale price-dependent features into comparable numerical quantities.
+Retain useful scale or volatility information separately.
+
+Do not rely on averages alone.
+Averages may erase volatility, event ordering, and short-lived patterns.
+
+Distant history is a candidate feature, not a required advantage.
+Test whether it helps under changing market regimes.
+
+Compare:
+- Linear projection versus nonlinear encoder.
+- One token per asset versus multiple timescale tokens.
+- Target-only versus peer-conditioned inputs.
+- Short versus extended historical context.
+
+Select peers using past data only.
+Contemporaneous correlation is not proof of incremental predictive value.
+
+## 7. Data and Prediction Contracts
+
+Dataset sample:
+- sample_id.
+- venue.
+- asset_ids.
+- as_of_timestamp.
+- feature_availability_timestamps.
+- features [assets, scales, features].
+- missingness masks.
+- target_log_returns [assets, horizons].
+- label_end_timestamps [assets, horizons].
+- label_validity masks.
+
+For horizon h:
+target_return = log(price_at_target_endpoint / price_at_origin).
+
+Specify the endpoint convention and treatment of missing endpoints.
+Do not silently replace unavailable labels with nearby prices.
+
+Forecast record:
+- Asset and venue.
+- Forecast timestamp.
+- Horizon.
+- Predicted return center.
+- Lower and upper interval bounds.
+- Optional parameters of an explicit probability distribution.
+- Model/checkpoint identifier.
+- Dataset and split identifiers.
+- Training cutoff.
+- Latest training-label endpoint.
+
+Decision record:
+- Decision timestamp.
+- Available forecast identifiers.
+- Previous positions.
+- Target positions.
+- Assumed execution time and price.
+- Fees, spread, slippage, and other modeled costs.
+- Realized portfolio outcome.
+
+## 8. Forecasting Objectives
+
+Start with a point estimate and a specified prediction interval.
+
+Use:
+- Quantile losses, or
+- A proper interval score, or
+- A justified probabilistic likelihood.
+
+Penalize excessive interval width.
+Do not allow the model to eliminate errors by widening intervals
+without cost.
+
+Enforce ordered interval bounds.
+Document whether the point output targets a mean or median.
+
+A center and interval are not a full probability distribution.
+Do not derive unsupported event probabilities from them.
+
+Normalize training losses across horizons using training-only scales.
+Otherwise, larger long-horizon targets may dominate optimization.
+
+Report scores separately by horizon in original return units.
+
+Cumulative horizon forecasts share outcomes and are dependent.
+Do not treat agreement across horizons as independent confirmation.
+Do not subtract interval widths to estimate uncertainty between horizons.
+
+## 9. QA Gates
+
+### Gate 1: Data Causality
+
+- Appending future observations does not alter earlier features.
+- Changing future values does not alter an earlier prediction.
+- Scalers, peer selection, and eligibility are point-in-time.
+- Assets sharing a timestamp belong to the same chronological partition.
+- Training targets have matured before the training cutoff.
+- Unavailable labels are masked.
+- No random row split for final model selection or evaluation.
+
+### Gate 2: Model Correctness
+
+- Outputs, losses, and gradients are finite.
+- The numerical encoder receives nonzero gradients.
+- Frozen parameters do not change.
+- A controlled tiny dataset can be overfit.
+- Reloaded checkpoints reproduce evaluation predictions.
+- Interval ordering is preserved.
+- Synthetic cases reveal width-inflation failure modes.
+- Attention masks permit intended context access.
+
+### Gate 3: Statistical Validity
+
+- Compare matched baselines at each horizon.
+- Report coverage and width together.
+- Inspect performance by asset and market regime.
+- Use paired time-block-based comparisons.
+- Account for overlapping labels.
+- Record the number of tried configurations.
+- Track pretraining provenance and possible historical contamination.
+- Distinguish volatility prediction from directional prediction.
+
+### Gate 4: Trading Validity
+
+- Explicit execution timing and fill assumptions.
+- Fees, spread, slippage, and turnover.
+- Deterministic accounting tests.
+- Position and exposure limits.
+- No unavailable forecasts or outcomes in decision inputs.
+- Nominal and stressed execution-cost scenarios.
+- Aggregate portfolio risk, not only independent asset scores.
+
+## 10. Experiment Ladder
+
+Stage A: Synthetic smoke test
+Validate interfaces, gradients, losses, locking, and accounting.
+
+Stage B: Small real-data pilot
+Validate ingestion, features, labels, splits, and simple baselines.
+
+Stage C: Small-model comparison
+Compare linear, tree, and small attention models.
+
+Stage D: Frozen pretrained backbone
+Use the same information set and output objectives.
+
+Stage E: Adapter tuning
+Test whether adaptation justifies its compute and complexity.
+
+Stage F: Focused ablations
+- Encoder type.
+- Tokens per asset.
+- Historical context length.
+- Peer context.
+- Forecast horizon contribution.
+- Frozen versus tuned backbone.
+
+Change one major factor at a time.
+Use one seed for screening and multiple seeds for finalists.
+Short smoke tests establish correctness, not statistical superiority.
+
+Set experiment budgets before running.
+Avoid a broad combinatorial search.
+
+## 11. Decision Model
+
+Begin with a simple cost-aware forecast-to-position rule.
+Then evaluate a linear model or small MLP.
+
+Inputs:
+- Forecast centers and intervals by horizon.
+- Horizon identity.
+- Current positions and holding duration.
+- Liquidity and estimated execution costs.
+- Market and cross-asset risk information.
+
+Output:
+- Target long/cash portfolio weights.
+- Explicit ability to hold or avoid trading.
+
+Predefine rebalance frequency and portfolio constraints.
+
+Train on chronological out-of-sample forecasts:
+1. Train the forecaster on past, fully matured labels.
+2. Predict a subsequent block.
+3. Advance the cutoff and repeat.
+4. Collect forecasts and subsequently realized outcomes.
+5. Train the decision model on earlier forecast blocks.
+6. Evaluate the full pipeline on later blocks.
+
+Calibration must also use past data only.
+Do not train the decision model on fitted training predictions.
+
+When selecting forecaster configurations for these blocks, use only
+information available within the corresponding historical cutoff,
+or use a configuration fixed before the out-of-sample sequence begins.
+
+Require improvement over the simple decision baseline after costs.
+
+## 12. Reproducibility and Persistence
+
+Every run records:
+- Hypothesis.
+- Prespecified success criteria.
+- Git commit and environment.
+- Model revision and quantization.
+- Complete configuration.
+- Data version/hash.
+- Exact split boundaries.
+- Seeds.
+- Runtime and peak VRAM.
+- Metrics by horizon.
+- Stored predictions.
+- Costs and execution assumptions.
+- Failures and reviewer findings.
+- Promotion or rejection decision.
+
+Persist checkpoints with enough state to resume where supported:
+- Encoder/head/adapter parameters.
+- Optimizer and scheduler state.
+- Step and epoch.
+- Random-number generator state.
+- Configuration and data references.
+
+Maintain docs/STATUS.md with:
+- Completed milestones.
+- Active tasks and worktrees.
+- Running jobs and checkpoint locations.
+- Reproduction commands.
+- Known blockers.
+- Next bounded milestone.
+
+Keep large datasets, credentials, weights, environments, and run
+artifacts out of Git. Version their manifests and configurations.
+
+## 13. Promotion and Stopping Rules
+
+Select models using training and validation data only.
+Evaluate a frozen selected pipeline on the final holdout.
+
+If test results motivate changes, that period becomes development data.
+Do not continue calling it an untouched test.
+
+Promote additional complexity only when it improves:
+- Reproducible out-of-sample forecasting, or
+- The prespecified net-of-cost decision objective.
+
+Reject the large-backbone hypothesis if matched smaller models perform
+as well or better for the required compute budget.
+
+Reject a feature, peer mechanism, or horizon if it adds no reproducible
+incremental value.
+
+Successful research may conclude that the smaller model is preferable.
+
+## 14. First Milestone Acceptance Criteria
+
+Deliver:
+- Hardware and environment report.
+- Reproducible local Python setup.
+- Shared dataset and forecast interfaces.
+- Synthetic dataset.
+- Causal multiscale feature builder.
+- Small forecasting baseline.
+- Uncertainty head and loss.
+- Exclusive GPU launcher.
+- Independent correctness and leakage tests.
+- One passing end-to-end smoke-test command.
+- Updated docs/STATUS.md.
+
+Do not require large model downloads or extensive market-data collection
+to complete this milestone.
+
+The next milestone is a small real-data baseline experiment and a
+measured memory probe for the exact proposed backbone.
