@@ -10,8 +10,10 @@ Multiscale historical market data
 → multi-horizon return and uncertainty forecasts
 → small portfolio decision model.
 
-Use an existing pretrained model with an approximately 8 GB weight
-footprint on a single GPU with 12 GB VRAM.
+The selected pretrained backbone is Microsoft Phi-4 14B (14,659,507,200
+parameters), on the existing single RTX 5070 with 12 GB VRAM. Preserve this
+choice; do not substitute another backbone. Its Ollama Q4_K_M file is 9.05 GB;
+training memory must be measured separately from inference/storage footprint.
 
 “8 GB” refers to storage or memory footprint, not 8 billion parameters.
 Inspect the exact model, precision, and checkpoint format before
@@ -295,7 +297,8 @@ If a run does not fit:
 1. Reduce microbatch size or token count.
 2. Reduce adapter footprint.
 3. Apply supported lower-bit weight quantization.
-4. Use a smaller backbone.
+4. Report failure and alternatives; changing the selected Phi-4 backbone requires
+   an explicit user decision.
 5. Consider CPU offload only after measuring its throughput cost.
 
 Record changed configurations as separate runs.
@@ -603,3 +606,63 @@ to complete this milestone.
 
 The next milestone is a small real-data baseline experiment and a
 measured memory probe for the exact proposed backbone.
+
+## 15. Bounded learned experiment and selected Phi-4 runtime
+
+Shared specification: docs/experiments/LEARNED_AND_PHI4.md. Small independent
+and joint-attention models use identical 10,857 parameters and seeds 7/19/31.
+Fit before July2024, development July–September2024, calibration October–
+December2024, validation January–June2025. All split labels must mature strictly
+before the relevant cutoff. July–December2025 remains unscored. No portfolio
+model or broad tuning is authorized in this milestone. See LEARNED_RESULTS.md
+for paired common-origin validation and limited block-resampling evidence.
+
+Official checkpoint: microsoft/phi-4 revision
+`2db69c1c3e91a05d2c64a3185acfbaf36f744e25`, six BF16 safetensors shards
+29,319,042,992 bytes. Existing Ollama GGUF remains unchanged; its exact conversion
+revision is not established by the local manifest, so identical provenance is
+not assumed. See PHI4_COMPATIBILITY.md for digest, shard hashes and primary sources.
+
+The training-compatible route loads bare `Phi3Model` hidden states, not vocabulary
+logits, using Transformers 4.51.3, torch 2.7.1+cu128, bitsandbytes 0.50.2,
+accelerate 1.6.0 and safetensors 0.5.3 in separate `.venv-backbone`. This
+environment references the unchanged `.venv-gpu` runtime through a local `.pth`
+file; all new backbone dependencies are installed locally. Quantization
+is NF4 plus double quantization with BF16 computation. Explicit single-GPU
+placement, frozen backbone parameters, disabled KV cache, and original causal
+SDPA attention preserve gradients from heads through backbone to encoder.
+The bare transformer omits the separate untied LM head (100352 x 5120 weights),
+so its parameter count is smaller than the full 14,659,507,200-parameter checkpoint;
+this is the selected Phi-4 transformer, without unnecessary vocabulary output.
+Do not wrap that path in no_grad or detach. No LoRA or Ollama HTTP substitution.
+
+Numerical feature/missingness pairs project to the configured 5120-dimensional
+hidden space with asset and scale identity. All context tokens precede appended
+asset queries. The memory probe cycles the existing six asset/scale tokens to
+16/32/64 numerical tokens; this adds no historical information and is a memory
+fixture, not a forecasting experiment. Later queries can see earlier queries
+under causal attention; asset order is explicit and is not permutation invariant.
+
+Actual memory and full-step evidence must be recorded in PHI4_PROBE.md and
+independently audited in QA_LEARNED_PHI4.md before declaring feasibility.
+
+### Actual Phi-4 feasibility result (2026-10-11)
+
+Outcome A: the selected official Phi-4 transformer supports encoder/head
+training in the measured NF4/BF16 configuration, batch 1, 16/32/64 numerical
+context tokens plus two asset queries, without offload or LoRA. All twelve
+complete optimizer steps passed finite nonzero encoder/head gradients and
+updates. All 160 quantized modules reported NF4, nested quantization, BF16
+computation and CUDA uint8 storage. Frozen parameter fingerprints matched
+exactly; custom-component reload prediction error was zero (tolerance 1e-4).
+
+Measured model load: 83.82 s, allocated peak 8.20 GiB / reserved 8.65 GiB. Training-step
+peaks for 16/32/64 contexts: allocated 8.03/8.14/8.37 GiB, reserved 8.74/8.76/8.76 GiB.
+Sampled whole-device use reached 9431 MiB, with 2336 MiB free. Peak process RSS 5.64 GiB.
+First complete step 1.68 s; subsequent steps approximately 0.22/0.24/0.32 s at
+16/32/64 contexts. No gradient checkpointing was needed. Largest tested sequence
+is 66 tokens; this is not a maximum-capacity claim or evidence of forecast skill.
+
+Artifacts: runs/phi4-nf4-feasibility/manifest.json and custom-checkpoint.pt.
+Independent review of actual artifacts is recorded in QA_LEARNED_PHI4.md.
+Do not infer feasibility for larger batches, long contexts, LoRA, or full training.

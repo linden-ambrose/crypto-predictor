@@ -51,3 +51,14 @@ stop at OOM or unsafe memory. Budget<=3 configurations, no broad sweeps/training
 Outcome A measured encoder/head feasibility; B offload needed (cost unmeasured
 unless probed); C attempted configuration OOM/unsupported. No inference-only
 feasibility claim. Independent actual model/quantization/mask/provenance audit.
+
+### Primary weighting clarification
+After the six fits, before numerical validation/bootstrap results were reviewed,
+the overseer clarified ambiguous "raw quantile loss" terminology: raw means
+uncalibrated intervals. The primary loss averages pinball at .1/.5/.9 divided
+by the identical training-only RMS for each horizon, then equal-weight seeds,
+assets and horizons on complete common origins. Original-unit pooled and all
+per-asset/horizon comparisons remain descriptive sensitivity results. An initial
+original-unit evaluator had launched but its numerical output was not inspected
+before this clarification. This is a disclosed clarification, not a claim of
+fully preregistered weighting. No choice between weightings based on outcomes.

@@ -106,3 +106,22 @@ UV_CACHE_DIR=/tmp/crypto-uv-cache uv pip install --python .venv-gpu/bin/python -
 The pin is a known-supported historical CUDA 12.8 compatibility probe. Current
 PyTorch guidance for new Blackwell deployments and model-specific environment
 selection are documented in GPU_DIAGNOSIS.md. It does not change the CPU pins.
+
+## Learned attention and Phi-4 milestones
+
+The fixed six-run independent/joint numerical attention comparison is described
+in [LEARNED_RESULTS.md](docs/LEARNED_RESULTS.md), with chronology and budgets in
+[the experiment specification](docs/experiments/LEARNED_AND_PHI4.md). Cross-asset
+attention has not met its paired uncertainty criterion for added value.
+
+Microsoft Phi-4 14B is the selected frozen backbone. Its installed Ollama GGUF
+is preserved. A separate official pinned safetensors checkpoint and local
+NF4 runtime provide the required numerical-input gradient path; compatibility
+and provenance are in [PHI4_COMPATIBILITY.md](docs/PHI4_COMPATIBILITY.md). Actual
+probe status and reproduction commands are tracked in docs/STATUS.md.
+
+The actual frozen Phi-4 NF4/BF16 probe passed independent QA at batch 1 and
+16/32/64 context tokens plus two queries. Peak training allocation was 8.37 GiB;
+all twelve steps updated the encoder/head with unchanged backbone fingerprints
+and zero checkpoint reload error. See [PHI4_PROBE.md](docs/PHI4_PROBE.md) for
+measured limits and commands. This establishes feasibility, not forecast value.

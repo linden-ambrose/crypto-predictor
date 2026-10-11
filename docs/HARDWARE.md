@@ -21,7 +21,7 @@ readiness evidence. These observations are not large-model feasibility claims.
 | uv | 0.12.23 |
 
 No GPU jobs were launched. No drivers or global Python packages were changed.
-The exact backbone identifier remains unspecified; an 8 GB weight footprint
+At this initial inspection the backbone identifier was unspecified; an 8 GB weight footprint
 does not imply 8 billion parameters or an 8 GB training footprint.
 
 ## Reproduction
@@ -69,5 +69,11 @@ subprocess that continues after its parent). Daemonized jobs are unsupported.
 The approved host context has a functioning driver and measured VRAM.
 The sandbox hides GPU device nodes; use the host context and separate local
 CUDA environment for authorized systems jobs. An external-backbone memory
-probe still requires its exact identifier. No driver repair was needed or
+probe now uses Microsoft Phi-4 14B as specified in ARCHITECTURE.md. No driver repair was needed or
 attempted. See GPU_DIAGNOSIS.md for the bounded small-workload result.
+
+The 2026-10-11 milestone preserves both working environments and the driver.
+A separate .venv-backbone references the existing torch2.7.1+cu128 GPU runtime
+and installs backbone dependencies locally. Exact checkpoint, quantization,
+current feasibility status and measured results are in PHI4_COMPATIBILITY.md,
+PHI4_PROBE.md and STATUS.md. No repeat driver diagnosis was performed.

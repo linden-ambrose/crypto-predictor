@@ -1,5 +1,15 @@
 # Status
 
+Current milestone complete: the six-run small-model comparison passed
+correctness QA but failed its statistical promotion gate. The selected
+Microsoft Phi-4 14B passed actual frozen-backbone encoder/head training
+feasibility and independent review at 16/32/64 context tokens. No GPU jobs or
+downloaders remain running. Final 2025H2 is unscored. Updated 2026-10-11.
+
+The sections below through “Remaining blockers and next bounded milestone”
+record the completed milestone B at ab4849c. Its unspecified-backbone blocker
+is superseded by the current Phi-4 selection described at the end.
+
 ## Completed milestones
 
 Milestone A: synthetic runnable CPU pipeline at `60c7bbe`, 16 independent
@@ -169,3 +179,145 @@ memory probe under the shared lock with encoder gradients and headroom checked.
 No pretrained download or substitution occurs until that identifier is supplied.
 Keep any next small-model comparison fixed/bounded and on development data;
 no broad tuning or portfolio decision model in this milestone.
+
+## Milestones C/D: learned comparison and selected Phi-4
+
+The overseer committed shared interfaces and the bounded specification at
+`ca87a78` before implementation/training. Four completed worker threads were
+reused, with at most four active workers, exclusive ownership and isolated
+worktrees. No replacement threads were spawned.
+
+| Worker | Worktree | Exclusive ownership | Current state |
+|---|---|---|---|
+| Model | .worktrees/learned-model | learned_model.py, phi4_model.py, MODEL_LEARNED.md | completed, integrated |
+| Systems | .worktrees/learned-systems | learned_train.py, backbone setup/download/probe scripts, TRAINING_LEARNED.md, PHI4_PROBE.md | completed, independently reviewed, integrated |
+| Statistics/compatibility | .worktrees/learned-stats | learned_eval.py, PHI4_COMPATIBILITY.md, LEARNED_RESULTS.md | completed, independently reviewed |
+| Independent QA | .worktrees/learned-qa | learned/Phi tests, verify_learned.py, QA_LEARNED_PHI4.md | small-model and actual Phi audits complete, integrated |
+| Overseer | main | experiment_contracts.py, specification, architecture/status/README, integration | integration complete |
+
+All GPU work uses the existing main `.gpu.lock` through the approved host
+launcher. Systems alone launches GPU jobs. No drivers, global packages, system
+CUDA or kernel modules were changed. Existing .venv and .venv-gpu are preserved.
+
+### Completed and independently verified small-model comparison
+
+Six fixed GPU fits: independent/joint variants, seeds 7/19/31, 10,857 parameters
+each. Fit before July2024; early stopping on July–September2024; calibration
+October–December2024; validation January–June2025. Labels must mature strictly
+before every split cutoff. No tuning or final-holdout scores. Six fits took
+19.55 seconds combined; peak allocated <=35,405,312 bytes, reserved 44,040,192.
+
+The integrated CPU suite passed 50 tests in 4.29 seconds. Independent QA and
+the overseer's rerun verified six actual checkpoints, source/input hashes,
+train-only preprocessing/RMS, development-only epoch choice, strict maturation,
+future-input invariance, finite gradients, and CPU/GPU prediction parity at
+absolute tolerance 1e-6. All saved raw/calibrated metrics and the paired UTC
+bootstrap were independently reproduced.
+
+Common comparison: 4,176 hourly origins / 25,056 asset-horizon events, with 618
+tail events excluded per group. Primary normalized uncalibrated joint-minus-
+independent loss is -0.0004615758; paired336h 95% interval
+[-0.001503418, +0.001099167]. All seeds favor joint attention, but the uncertainty
+criterion fails: measurable added value has not been established. No promotion.
+Only about 12.43 two-week blocks limit inference, especially weekly targets.
+The primary weighting clarification occurred after fits, before numerical
+evaluation inspection, and is disclosed in the specification/results.
+
+Raw/calibrated scores by asset/horizon and matched zero/volatility/ridge results
+are in docs/LEARNED_RESULTS.md. Preserved ridge fits through September2024, while
+learned models fit through June2024 to reserve development; this limits the ridge
+architecture comparison. The learned variants have identical fit windows.
+These are validation results, not final-test evidence or trading profits.
+
+Artifacts: runs/learned-attention/<variant>-seed<seed> contains manifest.json,
+predictions.jsonl and checkpoint.pt (optimizer/RNG/preprocessing/scales/
+calibration included). Reviewed evaluation: runs/learned-evaluation-normalized/
+evaluation.json; overseer reproduced it in runs/learned-evaluation-overseer/.
+Original data and baseline forecasts in runs/coinbase-pilot-final are unchanged.
+
+### Selected Phi-4: outcome A, independently reviewed
+
+Backbone: microsoft/phi-4, revision
+`2db69c1c3e91a05d2c64a3185acfbaf36f744e25`. Six BF16 safetensors shards total
+29,319,042,992 bytes, plus config/index. Download requires one shared weights/phi4
+directory; size and official LFS SHA checks precede loading. About 823 GB disk
+was free and 26.17 GB RAM available before download. Full dense BF16/FP32
+dequantization (29.32/58.64 GB before transients) was excluded.
+
+Existing Ollama phi4:14b is preserved: 14,659,507,200 parameters, Q4_K_M,
+9,053,114,464-byte GGUF, hidden5120, 40 layers, context16384. It was not resident,
+so no unload was needed. Exact digest/provenance limitations and primary sources
+are in docs/PHI4_COMPATIBILITY.md. GGUF/Ollama inference cannot replace the
+required differentiable numerical-input training path. No smaller substitution.
+
+Separate .venv-backbone imports torch2.7.1+cu128, Transformers4.51.3,
+bitsandbytes0.50.2, accelerate1.6.0 and safetensors0.5.3 successfully. It references
+unchanged .venv-gpu sitepackages using a local .pth, avoiding another CUDA runtime
+download. New dependencies are locally installed with exact setup-script pins.
+The task's redundant stalled runtime installer was stopped.
+
+Direct HTTP resumes existing shards1–3; official HFHub/Xet fetches shards4–6
+with four range GETs and disabled chunk cache. Partial filenames are disjoint;
+no duplicate checkpoint cache. Both download workers completed successfully;
+the eight-file manifest is complete (29,319,064,158 bytes including config/index).
+Systems ran the actual approved host job through the shared lock, session92283,
+exit0, output runs/phi4-nf4-feasibility. QA independently hashed all eight files.
+Actual frozen NF4/BF16 Phi-4 passed four complete optimizer steps each at
+16/32/64 context tokens plus two asset queries, batch 1. All 160 observed quantized
+modules matched NF4/double quantization/BF16/CUDA storage. All twelve steps
+recorded finite nonzero encoder/head gradients and weight updates. Full frozen
+parameter fingerprints matched. The seven-tensor custom checkpoint (501,769
+trainable parameters) includes optimizer/RNG, exact synthetic fixture, configuration
+and provenance; reload prediction error 0.0 at tolerance 1e-4.
+
+Load 83.82 s: peak allocated 8.20 GiB / reserved 8.65 GiB, process peak RSS 5.64 GiB.
+Training-step allocated peaks16/32/64:8.028/8.142/8.367GiB; reserved
+8.738/8.762/8.762GiB. Free before configs 2.414/2.304/2.281 GiB exceeded 1.5 GiB
+escalation gate. Whole-device snapshot 9431 MiB used / 2336 MiB free. First full step
+1.684 s, subsequent approximately0.22/0.24/0.32s at 16/32/64 contexts. Load and
+step durations are measured separately; complete job wall time including
+hashing/serialization was not recorded. No OOM, offload, LoRA, gradient
+checkpointing or full training. All 15 CPU / all 26 GPU environment pins unchanged.
+
+Independent QA confirmed actual weights/configuration/quantization, source hashes,
+gradient path and attention/readout semantics, memory/headroom, frozen fingerprints,
+checkpoint completeness and parity. Details: docs/PHI4_PROBE.md and
+docs/QA_LEARNED_PHI4.md. Largest tested sequence is 66 tokens; do not extrapolate
+to larger batches/context or infer forecasting skill from synthetic feasibility.
+No live trading or portfolio decision model was implemented.
+
+### Reproduce
+
+Use fresh run output directories. GPU commands run only by systems in the
+approved host context; every worktree resolves the same lock.
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-gpu/bin/python scripts/gpu_job.py -- .venv-gpu/bin/python -m crypto_predictor.learned_train --cache data/coinbase-pilot --output runs/learned-attention-new --device cuda
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m crypto_predictor.learned_eval --runs runs/learned-attention --baselines runs/coinbase-pilot-final --output runs/learned-evaluation-reproduce
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python tests/verify_learned.py --runs runs/learned-attention --baseline runs/coinbase-pilot-final --cache data/coinbase-pilot --evaluation runs/learned-evaluation-reproduce/evaluation.json
+bash scripts/backbone_setup.sh
+.venv/bin/python scripts/phi4_download.py --directory weights/phi4
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-backbone/bin/python scripts/gpu_job.py -- .venv-backbone/bin/python scripts/phi4_probe.py --weights weights/phi4 --output runs/phi4-probe-new
+```
+
+### Remaining limits and next bounded milestone
+
+No correctness or hardware-feasibility blocker remains for the measured probe.
+The backbone environment depends on retained .venv-gpu/Python3.12 through its
+local .pth. GGUF conversion provenance is not proven identical to the pinned
+Microsoft checkpoint. Real forecasting value for Phi-4 remains untested;
+cross-asset small-model value was not established. Two chosen assets and one
+short validation window do not establish general skill or trading profitability.
+
+Next bounded research milestone would prespecify a real-data frozen-Phi-4
+comparison using the same causal feature information, training-only scaling,
+development/calibration chronology and matched origins. Token construction and
+asset-order handling need a fixed specification before training. Preserve
+2025H2 for a future frozen selection. Defer portfolio modeling and broad tuning.
+No further checkpoint identifier input is required. The exact next command to
+reproduce the measured probe is (systems role, approved host, fresh output):
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv-backbone/bin/python scripts/gpu_job.py -- .venv-backbone/bin/python scripts/phi4_probe.py --weights weights/phi4 --output runs/phi4-probe-reproduce
+```
