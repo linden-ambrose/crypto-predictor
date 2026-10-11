@@ -1,0 +1,19 @@
+{
+  "policy_version": "1",
+  "model_map_version": "1",
+  "max_workers": 4,
+  "max_task_attempts": 2,
+  "cache_ttl_seconds": 86400,
+  "provider_timeout_seconds": 10,
+  "provider_max_attempts": 2,
+  "tiers": {
+    "economical": {"model": "gpt-6-luna", "reasoning_effort": "medium"},
+    "standard": {"model": "gpt-6.1-sol", "reasoning_effort": "medium"},
+    "advanced": {"model": "gpt-6-astra", "reasoning_effort": "high"}
+  },
+  "models": {
+    "gpt-6-luna": {"available": true, "efforts": ["low", "medium", "high", "xhigh", "max"], "availability_source": "current collaboration tool inventory and account-local models_cache.json"},
+    "gpt-6.1-sol": {"available": true, "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "availability_source": "current collaboration tool inventory and account-local models_cache.json"},
+    "gpt-6-astra": {"available": true, "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "availability_source": "current collaboration tool inventory and account-local models_cache.json"}
+  }
+}
