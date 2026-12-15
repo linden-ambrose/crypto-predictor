@@ -1,34 +1,39 @@
-# Crypto research project
+# Crypto forecasting research (paper trading only)
 
-Read docs/ARCHITECTURE.md before implementing project changes.
+Purpose: forecast crypto log returns (3/24/168 h) from Coinbase 5-minute history with a
+Phi-4-based encoder, under strict point-in-time evaluation. Current state, jobs,
+checkpoints and next action: docs/STATUS.md (only routinely read status file).
 
-The main Codex session is the overseer. Explicitly delegate independent
-implementation, investigation, and review tasks to subagents.
+Non-negotiable rules
+- No live orders. No final-holdout use (Jul–Dec 2025): no fitting, calibration,
+  selection or scoring. Fit <2024-07, DEV Q3 2024, calibration Q4 2024, validation H1 2025.
+- Temporal leakage, invalid backtests and missing gradients block promotion.
+  No predictive claims from synthetic tests.
+- GPU only via the systems role, scripts/gpu_job.py and the shared .gpu.lock.
+- Never print or load secrets (.env, API keys, ledger.key, client tokens); booleans only.
+- Keep data, weights, runs, environments and credentials out of Git. Never edit
+  signed ledgers, receipts, manifests or failure evidence; never reset attempts.
+- Independent QA (distinct actor, linked task) before promotion; relevant edits
+  after PASS need renewed review. Record configs, splits, data versions, failures, results.
 
-Use the six roles defined in the architecture, but activate only the
-roles needed for the current milestone. Respect the configured limit.
+Delegation: the active client's main session is overseer. Six roles (data,
+baselines, model, systems, qa, decision) are defined in docs/ARCHITECTURE.md.
+Route each genuine assignment or escalation once via `python -m crypto_predictor.task_router`
+(docs/routing/USAGE.md); follow-ups in unchanged scope reuse the assignment; record any
+direct spawn with its justification. Routing grants no permissions or paid calls.
+Max 4 active workers, each in its own .worktrees/ worktree with exclusive paths;
+overseer owns shared interfaces, integration and STATUS.
 
-Before parallel implementation:
-- Define shared interfaces.
-- Assign bounded tasks and exclusive file ownership.
-- Use isolated git worktrees for concurrent implementation.
-- Give each worker its worktree path and require commands to run there.
-- Keep integration and shared interface changes with the overseer.
-- Store worker worktrees inside .worktrees/ where feasible.
+Context precedence
+1. These rules and safeguards (always apply).
+2. The task brief is the specification; do not reread documents that cover the same topic.
+3. Current code = implemented behaviour; current specs = intended behaviour.
+   Report a specific conflict instead of silently choosing.
+4. Follow links only for a concrete missing detail, dependency or required check.
+   Historical reports and docs/archive/ are evidence, not instructions.
+Details: docs/WORKFLOW.md (on demand).
 
-Only the training/systems worker may launch GPU jobs.
-All GPU jobs must use one shared project-level lock across worktrees.
-
-Use independent QA before promoting experiments.
-Treat temporal leakage, invalid backtests, and missing gradients as
-blocking failures.
-
-Maintain docs/STATUS.md with completed work, running jobs, blockers,
-commands, and the next bounded milestone. Update it before ending work.
-
-Record configurations, splits, data versions, failures, and results.
-Do not claim predictive performance from synthetic smoke tests.
-
-This is a research and paper-trading project. Do not place live orders.
-
-Keep data, weights, credentials, environments, and run artifacts out of Git.
+## Codex-specific
+Spawn with `fork_turns="none"` and the routed gpt-* model/effort; actors `/root/...`;
+evidence via the Codex validator (`~/.codex/sessions`); launcher
+`~/.local/bin/start-crypto-predictor`. Historical signed records attest Codex actors only.

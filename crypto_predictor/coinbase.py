@@ -19,6 +19,26 @@ DOCS = ['https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/produ
 _LAST_REQUEST = 0.0
 
 
+def _assets(value):
+    if isinstance(value, str):
+        raise ValueError('Assets must be an explicit sequence of product IDs')
+    result = tuple(value)
+    if result not in (ASSETS, ('LTC-USD',)):
+        raise ValueError('Supported assets are legacy BTC/ETH or LTC-USD alone')
+    return result
+
+
+def _check_cache_scope(cache_dir, assets):
+    """Reject another universe before reading or extending immutable caches."""
+    cache_dir = Path(cache_dir)
+    for name, field in (('manifest.json', 'asset_ids'), ('sample_report.json', 'products')):
+        path = cache_dir / name
+        if path.exists():
+            recorded = json.loads(path.read_text())[field]
+            if tuple(recorded) != assets:
+                raise ValueError('Immutable cache already has different assets')
+
+
 def _timestamp(value):
     parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
     if parsed.tzinfo is None or parsed.utcoffset() is None:
@@ -131,12 +151,14 @@ def _page(cache_dir, asset, start, end):
     return rows, metadata
 
 
-def fetch_sample(cache_dir):
+def fetch_sample(cache_dir, *, assets=ASSETS):
     """Verify 24 exact hourly historical buckets per product, retaining raw evidence."""
+    assets = _assets(assets)
+    _check_cache_scope(cache_dir, assets)
     start = _timestamp(START)
     end = start + 24*3600
     report = {'start': _iso(start), 'end_exclusive': _iso(end), 'products': {}}
-    for asset in ASSETS:
+    for asset in assets:
         rows, metadata = _page(cache_dir, asset, start, end)
         parsed = _validate_rows(rows)
         in_range = sorted(t for t in parsed if start <= t < end)
@@ -150,8 +172,10 @@ def fetch_sample(cache_dir):
     return report
 
 
-def fetch_history(cache_dir, start=START, end=END):
+def fetch_history(cache_dir, start=START, end=END, *, assets=ASSETS):
     """240-hour range pagination; resume verified immutable pages; <=1 request/s."""
+    assets = _assets(assets)
+    _check_cache_scope(cache_dir, assets)
     cache_dir = Path(cache_dir)
     start_ts, end_ts = _timestamp(start), _timestamp(end)
     if start_ts >= end_ts or start_ts % 3600 or end_ts % 3600:
@@ -161,10 +185,10 @@ def fetch_history(cache_dir, start=START, end=END):
         existing = json.loads(manifest_path.read_text())
         if existing['start_open'] != start_ts or existing['end_open_exclusive'] != end_ts:
             raise ValueError('Immutable cache already has different date range')
-        load_candles(cache_dir)  # Verify every raw response before reuse.
+        load_candles(cache_dir, assets=assets)  # Verify every raw response before reuse.
         return manifest_path
     pages, statistics = [], {}
-    for asset in ASSETS:
+    for asset in assets:
         all_rows = {}
         duplicates = 0
         for page_start in range(start_ts, end_ts, 240*3600):
@@ -186,24 +210,26 @@ def fetch_history(cache_dir, start=START, end=END):
         statistics[asset] = {'observed_hours': len(all_rows), 'expected_hours': expected,
                              'missing_hours': expected-len(all_rows), 'identical_overlap_rows': duplicates}
     version_payload = json.dumps([(p['asset'],p['start_open'],p['sha256']) for p in pages], separators=(',', ':')).encode()
-    manifest = {'schema_version': 1, 'venue': 'coinbase-exchange', 'asset_ids': list(ASSETS),
+    manifest = {'schema_version': 1, 'venue': 'coinbase-exchange', 'asset_ids': list(assets),
                 'start_open': start_ts, 'end_open_exclusive': end_ts, 'granularity_seconds': 3600,
                 'timestamp_semantics': 'UTC Unix seconds candle open; close=open+3600',
                 'availability': 'Historical publication unknown; downstream assumes close+60s',
                 'data_version': hashlib.sha256(version_payload).hexdigest(), 'pages': pages,
                 'statistics': statistics, 'documentation': DOCS,
-                'universe': 'BTC-USD and ETH-USD fixed ex ante; no current liquidity ranking'}
+                'universe': ' and '.join(assets)+' fixed ex ante; no current liquidity ranking'}
     _exclusive_json(manifest_path, manifest)
     return manifest_path
 
 
-def load_candles(cache_dir):
+def load_candles(cache_dir, *, assets=ASSETS):
     """Return dense candle-open grid, OHLCV [N,A,5], and verified manifest."""
+    requested_assets = _assets(assets)
+    _check_cache_scope(cache_dir, requested_assets)
     cache_dir = Path(cache_dir)
     manifest = json.loads((cache_dir/'manifest.json').read_text())
     start, end = manifest['start_open'], manifest['end_open_exclusive']
     assets = tuple(manifest['asset_ids'])
-    if manifest.get('schema_version') != 1 or assets != ASSETS or manifest['granularity_seconds'] != 3600:
+    if manifest.get('schema_version') != 1 or assets != requested_assets or manifest['granularity_seconds'] != 3600:
         raise ValueError('Unsupported manifest assets or granularity')
     if not isinstance(start, int) or not isinstance(end, int) or start >= end or start % 3600 or end % 3600:
         raise ValueError('Invalid manifest hourly bounds')
@@ -255,5 +281,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache-dir', required=True)
     parser.add_argument('--sample', action='store_true')
+    parser.add_argument('--assets', nargs='+', default=ASSETS,
+                        help='BTC-USD ETH-USD (legacy default), or LTC-USD alone')
     args = parser.parse_args()
-    print(json.dumps(fetch_sample(args.cache_dir),indent=2) if args.sample else fetch_history(args.cache_dir), flush=True)
+    print(json.dumps(fetch_sample(args.cache_dir, assets=args.assets),indent=2) if args.sample else fetch_history(args.cache_dir, assets=args.assets), flush=True)

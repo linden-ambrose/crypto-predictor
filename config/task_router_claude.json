@@ -1,0 +1,26 @@
+{
+  "client": "claude_code",
+  "model_map_version": "claude-1",
+  "tiers": {
+    "economical": {"model": "claude-haiku-5-5", "reasoning_effort": "low"},
+    "standard": {"model": "claude-sonnet-5-5", "reasoning_effort": "medium"},
+    "advanced": {"model": "claude-opus-5-5", "reasoning_effort": "high"}
+  },
+  "models": {
+    "claude-haiku-5-5": {
+      "available": false,
+      "efforts": ["low"],
+      "availability_source": "unverified: concrete ID and effort pending an observed transcript proof; not claimed to have run"
+    },
+    "claude-sonnet-5-5": {
+      "available": true,
+      "efforts": ["medium"],
+      "availability_source": "observed message.model and wire effort in a Claude Code subagent transcript (client 2.1.310)"
+    },
+    "claude-opus-5-5": {
+      "available": true,
+      "efforts": ["high"],
+      "availability_source": "observed by overseer: Claude Code subagent transcript, effort high"
+    }
+  }
+}

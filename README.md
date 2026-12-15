@@ -1,5 +1,16 @@
 # Crypto forecasting research
 
+> Entry points: [AGENTS.md](AGENTS.md) (rules) and [docs/STATUS.md](docs/STATUS.md)
+> (current state). The text below is an older project overview: a verified 12-asset
+> Coinbase dataset and an experimental asset-set model now exist alongside the LTC work.
+
+Active forecasting proof of concept: **Coinbase Exchange LTC-USD only**, using
+Litecoin-only features and targets. See docs/experiments/LTC_ONLY.md and
+docs/STATUS.md for coverage gates, chronology and reproduction commands.
+BTC/ETH results below are historical engineering artifacts, not Litecoin
+evidence. Cross-asset attention and portfolio training are deferred. Microsoft
+Phi-4 14B remains the selected frozen experimental backbone.
+
 First milestone: a bounded synthetic CPU pipeline. Synthetic scores validate
 plumbing and correctness; they provide no evidence of market predictability.
 No live trading is implemented.
@@ -125,3 +136,7 @@ The actual frozen Phi-4 NF4/BF16 probe passed independent QA at batch 1 and
 all twelve steps updated the encoder/head with unchanged backbone fingerprints
 and zero checkpoint reload error. See [PHI4_PROBE.md](docs/PHI4_PROBE.md) for
 measured limits and commands. This establishes feasibility, not forecast value.
+
+Development-task routing commands, enforcement limits and rollback are in
+[docs/routing/USAGE.md](docs/routing/USAGE.md). Routing is separate from the
+forecasting pipeline; live provider connectivity and cost savings are unverified.

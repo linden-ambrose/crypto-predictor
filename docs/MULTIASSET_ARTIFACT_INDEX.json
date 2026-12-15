@@ -1,0 +1,1646 @@
+{
+  "cache_root": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1",
+  "dataset_version": "coinbase-usd-own-history-60d-v1",
+  "layout_hash": "141387680de55164a4057ebc47bc8aae4be152a2a061bbfda5912af8aa7d5d04",
+  "partitions": [
+    [
+      "fit",
+      1546300800,
+      1719792000
+    ],
+    [
+      "dev",
+      1719792000,
+      1727740800
+    ],
+    [
+      "calibration",
+      1727740800,
+      1735689600
+    ],
+    [
+      "validation",
+      1735689600,
+      1751328000
+    ]
+  ],
+  "plan": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/multiasset-expansion/acquisition-manifest-v2.json",
+    "sha256": "43bd5c74b3eb9ee6242aa8a8477bd4b48e3da733b45b9d10cc6c8180ef5e57ac"
+  },
+  "plan_sha256": "0bb99aec044610b9f2c47c802b55f259dd04e0344933d784e96ab9eeb66d898d",
+  "producer_task_id": "multiasset-artifacts-v1",
+  "products": [
+    {
+      "data_version": "4ab77d7f8243d5ce91742a6cff7ef8e8e6426e4dc94586718065f326953c8522",
+      "metrics": {
+        "actual_disk_bytes": 2509797404,
+        "cpu_seconds": 13.814001202,
+        "process_peak_rss_bytes": 2857439232,
+        "wall_seconds": 17.256544495990966
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "e7a9eda80ecdeafc8ce71c1871c7511f9b70cff7161e7ce4b103900b9bbfda66",
+          "shape": [
+            56917,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "80775953ff4b3b21c2cba213d5ebf502a53a90ed507e537bca914bf341df7b75",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "1e61bdefb37341e0dbfc5d9da43b032dd23a74b8f8d2680783a97ca54bea02ab",
+          "shape": [
+            56917
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "f7548efbc9391e2f34aa42e31bdf20628dafdf7ab6b902dcb1c5e1062dce52c5",
+          "shape": [
+            56917,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "9da7c9e786e329795cb8278947c9fc51c0344efa3fdf24665b8de3b95d34ae46",
+          "shape": [
+            56917,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "7015e3d3569e2c328f099839eadeaab1e8c1ca5a7ec05549a322334733e0742f",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "eafbb152b5f39c53c6f86c13cfb2955c82cea71780fceea69a2e40761a45f585",
+          "shape": [
+            56917,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "632d9ee6f823710ac9ea69e011fca875e0fe5c2db7eae14d23de8307f9ba7f60",
+          "shape": [
+            56917
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "531200ffcde38cb0a38ecb88b7d3b88ef3fd2454a095219ee59d6b67f22381cb",
+          "shape": [
+            56917
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "1c64b481e1d4d6c1234c05569b48ad1ac5e1bbd8b5ddcadcdb0357e35aa1dc21",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "5479359506b42023d529112ac6994becaa4d5a196d2ea7b329050c49fef1d897",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "6ef870d94c83698aa47eb2f7142eaca3ecf83265b57e3f6bf63b6ddc68e114bf",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "aa9601dc8d332462e7eb9557ea8b50d25dc7397f3320244fd6bb0b9023a8f73a",
+          "shape": [
+            56917,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "5f547684904f33467dc953684e0fce805cfb77ef4f9ae3b6be2dee1997778658",
+          "shape": [
+            56917,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "5d4e1c71713009294f8f94376278b0b3e736f32cdb05cb612add4a19df0fcecd",
+      "product_id": "LTC-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/LTC-USD/manifest.json",
+        "sha256": "976e8fc91fbf94447d7ee722d457db6e12dcab1c30d45cbd1258eaed2244bf13"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/LTC-USD/metadata.json",
+        "sha256": "57fa8aa4eb2337d5af4957e52b30b372da3d91447eb34406ee7114d8696e048b"
+      }
+    },
+    {
+      "data_version": "c68d74999f200d2e5266877af40f0029120b3412876383802902be9c80dca57c",
+      "metrics": {
+        "actual_disk_bytes": 2510414692,
+        "cpu_seconds": 12.451727825999996,
+        "process_peak_rss_bytes": 2877054976,
+        "wall_seconds": 16.678475935012102
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "73522ac89de4f2de40698f92a2d333d747d045caf867e1117cc73c764029c746",
+          "shape": [
+            56931,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "46f257639433e799507a831050d0442edb09a52d2fd4e6766cb4f2334420242b",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "7a702a2e3098ca29b1a6b4f198f527673e7a810cd5ee28d279fede54a42decd6",
+          "shape": [
+            56931
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "c560c42dd229080d83a963302df35d06f1290c21239e71cb0bfb8e8688a76216",
+          "shape": [
+            56931,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "a73821ebb8fbea86fbd5fac256e1264784c7091adcf16f1892ec2fc655f8c2b4",
+          "shape": [
+            56931,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "7ac3443cd07c8a095174cc5544332c80460c29db5a1da10b289dc85b321af467",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "dfeac1bcb5a867118dd9843f37073370382e0f7a743213798e3690813af4682b",
+          "shape": [
+            56931,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "b6162eb7f6860ff6e2bfc855b24e3f588939ddd44c21eb3a18c1b421794cc64c",
+          "shape": [
+            56931
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "0fddc6585e578822a89b11037645b73929a76106d51b9a3d127da33fbb349775",
+          "shape": [
+            56931
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "17265e58d69702415b3818f4595822835ea5e17dee73754bea8d5d17ee28afd8",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "6c0a29af5bcfef8617d71207e503069039f58b84e3851c44aa5487398f2521b5",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "9f2c4de82dc873dfae6ecb0af71542390db3f5710c3fb52510322d8456a52502",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "e1e892c0ed76b7dccb7e4826c2b75830df0bbb69b11e0c487e20ad7198eb4111",
+          "shape": [
+            56931,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "561d6bd0f455ac624cb582b8b0487abb57fbdf01d4723d81224972c061831e61",
+          "shape": [
+            56931,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "1e8e01ac134b23f6ea1e10bca8c256ac70aeb3f3120d6c4009d405860568e466",
+      "product_id": "BTC-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/BTC-USD/manifest.json",
+        "sha256": "0b8e45b9cb4bb7e31eb16437a9363bfb7407fb2da8c31f4cbb4a5eb766f7bcd4"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/BTC-USD/metadata.json",
+        "sha256": "1d8b0d118137f0c531d42b64e60ad7d07099f9c75b0c935c66b24e55f133a209"
+      }
+    },
+    {
+      "data_version": "dd37e35751e6086dc33a8f0ef5f74d3b20eaf43fdade90899aeca2c3889d092c",
+      "metrics": {
+        "actual_disk_bytes": 2510546968,
+        "cpu_seconds": 12.388523157000009,
+        "process_peak_rss_bytes": 2891112448,
+        "wall_seconds": 16.71663969499059
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "88c8357b3a86c12cd4416f0daeea7055266bccea72b74700a8c06cc66e5cdd77",
+          "shape": [
+            56934,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "63dcd0f88175c75a45ff04a64be55f488e9b2667e1c014bf57a05fe2ce3cef86",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "bcc95411cdd80efea94c4be48e3b5a9e58b72af01bf791c70fb196a69ba3045c",
+          "shape": [
+            56934
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "6a524dda2b348edbd0d0af47647f71f6e01c68dd78ae4b6dac616eff92371190",
+          "shape": [
+            56934,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "8b74ec1f25ddaaa23ad10c1c9960fd85a3343c4815a74fb0a6bb5436ec58c0c4",
+          "shape": [
+            56934,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "cd7557752c29d5941bce4fb4a38ccca7b20ee71f86d547a1f81c6170e3600991",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "e93629c89ded47836c93bf5be6a229ef7eb26a40a92fabc38af4918451d21d73",
+          "shape": [
+            56934,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "632c6209aeff64e3ace843eeef467d262e33c348fcfff50ee4359366cd3ceb5d",
+          "shape": [
+            56934
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "de78b4a2817400421d58b1b00ac6a77632bd52f271ea545aa41d023a8b596f0e",
+          "shape": [
+            56934
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "3c0e5dbff1dd9ac15ce45221120a9562dfae32d466a3434faf217efc045924a0",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "bebd789fe287d25a799ed48b9f10438146fbc96faebc9d0dc5b44e55c8d83277",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "1af0786c27edb4b512ca7387552335dc2a26b8833f016e6deb85b28df0004d87",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "6e8be38c4755cb8a871abeafcfc318e6af73425490ac30adb8ac6c466840c1ef",
+          "shape": [
+            56934,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "b973f3cb8b8893547c99570874baa06f6ecc030f90db402b4da38a0e7cac0aa5",
+          "shape": [
+            56934,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "19fba5b760a00b4c2db21be6906ab412ead404ee982ce99911b26d0ab681914a",
+      "product_id": "ETH-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/ETH-USD/manifest.json",
+        "sha256": "00463f20e9022f1dcf2f06bf5581de9cd89482ad419533d81d3dc513e52612b6"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/ETH-USD/metadata.json",
+        "sha256": "a4ef4004827144573984ea3f015915ff5e76c0b97268bfd54d42a5b1dc9ece07"
+      }
+    },
+    {
+      "data_version": "bc793197ad6b945a558216ca07574d9e76f06121c3b8d14adb165bb7fcde3edc",
+      "metrics": {
+        "actual_disk_bytes": 2488192324,
+        "cpu_seconds": 13.053440174999992,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 17.989836461027153
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "2077215aff231a90267a140498b326318058c8b4d19516145518f1bbf1d194e6",
+          "shape": [
+            56427,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "4d1b2ea302e7f2e06886109b00b89e7734d0b338bfa2f2dd017bba2b361c1767",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "a7c3cfa12106811c485fdbf83b754193de9355c0bea4ce46fa4d5fe126102c58",
+          "shape": [
+            56427
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "68022690f3235117f64e2399ec23542a38b2baff899193921dfacb4ea2670537",
+          "shape": [
+            56427,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "273a0672cca861dcdbc15c045ddd4843aff8730f3b5f2f00f13817d0e96e9b60",
+          "shape": [
+            56427,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "8b9773ec4ec31337ff904b1cdc2d12886c9d2b72dcd0788673dd439f13902ca2",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "d3b49875481467692c72e419091922bc240ef93289af7824947f1810d7326e87",
+          "shape": [
+            56427,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "3add1b3c3bfa9d0f30f118f0c414a92b14cacc36ecb7085d4f122483ae7326f4",
+          "shape": [
+            56427
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "0de51c7f30023247a140d468b61f80b3660c19a077afe21917ad7e27666852cd",
+          "shape": [
+            56427
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "3a2e140a9e63136518b0c8e1679c2d58c936091a158dac670acdb4142679ca25",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "a2fbb361d865d43b34a5c6b622d39df4c0ec9054f57628cb7502586130fafd7c",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "5fa1bb8e7391f8380d8c1dc2aa58f1f42c91d18f381a94760b90778e96b4b912",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "26f260915dd1f97e8c4699a41c2e07419c653f8fbfcfb5e40025751848040c6f",
+          "shape": [
+            56427,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "662c5625a440de94b56b33eaf8af26abe2e6bd0278687aee68bc719868cd4a3e",
+          "shape": [
+            56427,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "0807c01f7dbfd151ba1f9d15cb4575234c5cb655f9b9a58755ecf85b004af666",
+      "product_id": "BCH-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/BCH-USD/manifest.json",
+        "sha256": "02ce3a9b7f8d3c437ab8d407156b010e1b2e366c1ab41bad70bffe71b4c86827"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/BCH-USD/metadata.json",
+        "sha256": "e5f5026f30acc1e882fb206a0b986837196d304d0f62174f13360675ccfdee6a"
+      }
+    },
+    {
+      "data_version": "1c92455cc3acc910c45fa762da25aea14a9cd508c6df89087fa762d755b405b9",
+      "metrics": {
+        "actual_disk_bytes": 1369005088,
+        "cpu_seconds": 6.786072764999972,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 9.501202139013913
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "ea5826a1c75ca223b48793aa97e4b2eea8bedff574ad49531651b4b937bef794",
+          "shape": [
+            31044,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "c382460c8e72f7e5bcd01776ae88c9654a1a8e4441f8ac6b94a366a54fffb4b9",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "b17f9cf7c5c1fb1e7c877e57cc13a5d9e5349489c56fcbaaeaecd4223a1f0d51",
+          "shape": [
+            31044
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "996c341fb4ffa737266e2a0b1774fe3c645fd13a5325f11486e6761f846b6700",
+          "shape": [
+            31044,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "43efc92a8d8a553e0b87fe74646487542b08051f77e99adb8486f9b01226b252",
+          "shape": [
+            31044,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "da54afeb15251df7bd560f20f6bea35dd5110392bd6c4469280b28a101c4be5f",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "a7ef3619045a4c420cc39fb89a1faf49a47ae7c984b3582fc431cf7c5cb0cf56",
+          "shape": [
+            31044,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "0ae926472ab3028ed130d13b05fdf1c6ac9dcc0180f5de7cb64c32fd4016203f",
+          "shape": [
+            31044
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "8f2bad6c5101ff10f24fd18f1c3a9c42c0838ceb9d6f4269213cba8a6e38e140",
+          "shape": [
+            31044
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "246a4ff7e17adc8af1188745ba327a7d8bb73e36ae696fa772ef0708a6c0571e",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "f63dc25c4d29e7a628ab6157988d25dd1749290bfec5dfc825ec3fbbdb03d585",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "79c1c1d5c6750824a250592f117c21e3ec7b696881fe696dc4fa2c136bc513e6",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "c7b7d362a6b32d669e15036afab4e8fefe1dfaa198210d0b8049295866a87f6e",
+          "shape": [
+            31044,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "81b3f33b959e74c62423f4831b1bcb425ffb2e21e0802bb43aed5398f8dca0ef",
+          "shape": [
+            31044,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "75990aef91cbddbef6f08f4c02befd559958dc48e6e6101cf44fca22fd5a7628",
+      "product_id": "XRP-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/XRP-USD/manifest.json",
+        "sha256": "ef7ca8338d19c91730edd6180707caf7030e55a30dc0390195780298e8bbdc2f"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/XRP-USD/metadata.json",
+        "sha256": "c071e5104c5d2b4401aa599c250fb548bec2daddbe0524eacb0b3851f6deb390"
+      }
+    },
+    {
+      "data_version": "8f30b3e44a2772a1471cb16a558f98feb9c839d3e4cfc3bf6c885a154efaef9c",
+      "metrics": {
+        "actual_disk_bytes": 1592595620,
+        "cpu_seconds": 7.724738752999997,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 10.758717059041373
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "d8599f78ac58d622feb585d48965facb4f63d717e0ae55f2138dd8363bf20934",
+          "shape": [
+            36115,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "faa60d5fbc921845e6be06486621dd44789b14d7222269b8a9e3872c5a814f07",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "24c669172d59ee1f98d45aa00c4f63cadf1a6493bae5cc792c1b667f86e98026",
+          "shape": [
+            36115
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "744cecd1629b9aa634666133a5fede5f658f79cf59c8d484569147dcaba59a1d",
+          "shape": [
+            36115,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "e534b037e676287e5f63b33d08146c31cfaddeb6ebae5e2b0a147f673a21d5af",
+          "shape": [
+            36115,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "4391f3b27f0975e3a8377e8fd2f70225754f8fc7bbc461d913b8b60c6d175697",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "2a32ead9fad1085123f674782f4aed35462813c3b5b702b43c5642e4b3db8971",
+          "shape": [
+            36115,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "4a710517f80ace0024d4cfaf60b1a3f8a264649de39c30d8750c7dd18f9fbb1f",
+          "shape": [
+            36115
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "4dd41222e1ad95023543717918da8aa845e3f3a777450cacc17dd83bf5fca0da",
+          "shape": [
+            36115
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "1bdc49687d97a128cba385ca8414b726e7441b2ab7e7454ecf5a7d1b1f5efc79",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "e966005e235c6146d66dbe7588aa4ce56c64491eb9be39380c0160af7cfb6146",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "85d190269fee152e6bafd9f922bb0d1fdb94fe649ef7f66ac39f296cf8f067a0",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "24ee8cb8474496c8ca1a9564113c0851e615f55a096e6526263fb0e0b21ac551",
+          "shape": [
+            36115,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "9a42f05e8c9404f3be2401728e8c0ece7c8e16376a2ab7841b7a47e991f2524e",
+          "shape": [
+            36115,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "6e0bb3b32b7cf8b0555635724129bc990dfba1ab02e4786f8e23dd8de64e5c5d",
+      "product_id": "ADA-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/ADA-USD/manifest.json",
+        "sha256": "834c79b9a6486bbabfa81d73c7a9f02d96f2a26bd1ba50db8f4c4ed26c6cb0c7"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/ADA-USD/metadata.json",
+        "sha256": "31e088eeb575176ea54ac8ae79a866cb0048154e692dbb49feae3d0361e0f796"
+      }
+    },
+    {
+      "data_version": "4efd41784ae47042d7a8afea562d861e9b51d3286c2b7afac769988021e2e749",
+      "metrics": {
+        "actual_disk_bytes": 1511157696,
+        "cpu_seconds": 7.935738212999979,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 10.897250745969359
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "500743d4194eb664393bd5430f66fcdcfe73a7138e717c432a41ca9101b686e1",
+          "shape": [
+            34268,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "2cc13e6bca7efd7ca52622c8e46a6c79a4c93b37843fc71b2601fc86b1a07e6e",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "ba1ee144211706e4ac123c3701297cca49a00e3f268e40beb8f93d51c8c77e1a",
+          "shape": [
+            34268
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "8ad1d87538a25973c5dc2cff612ead6ca9a29e798974184092402a33a3c4e504",
+          "shape": [
+            34268,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "ca74a7a1d7daa10109701872b66ebd9ce3f0f9f86fba9ee80c2642321d266d60",
+          "shape": [
+            34268,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "ac549b604d1948fafa0d602695de6fc7b2ddcc6a8809d52bcebccb9000389646",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "14e270cbabedf271934f55c697550bfdd8107f78cb6b4e84e37269285d53d25a",
+          "shape": [
+            34268,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "b27575f8bbaacc249be5bd3b0ab7b09d9e792776658acf5b565273ce860af980",
+          "shape": [
+            34268
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "d4caa548730563784a529b2f8eafa2f9bd00e39a510ffb4bc62184af7a0e9bcd",
+          "shape": [
+            34268
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "5fb8e786262f930b6e79538e4df9067f78dad2dd00b51988f30cb2cb8c433944",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "4235536de5929325da534060640a42a9feed3b505562a2c0c7c1cbba06edb695",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "1b0aeed5faf240a934a51af9337c3ef792aed219fe0b39efce7c4ce87374e401",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "37183e95fc020fc1371a0c21892127a118aa698c53556362a87b74865463017c",
+          "shape": [
+            34268,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "9c1b91d580da3d345613573d91cd77d3c595e19e354f5330d977f40a976e6dc1",
+          "shape": [
+            34268,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "9ba539cd4c16d7c3a78f1114285fd178251adb865c9fe02309cec26d0a10fdad",
+      "product_id": "DOGE-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/DOGE-USD/manifest.json",
+        "sha256": "2dcb25988b8965d42545c20e2f4ef0595c2707d15404d65fe8f71630cb81a06f"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/DOGE-USD/metadata.json",
+        "sha256": "17c66a489fd1e461f9d28010b153ff465cdddd33020d6d0625883cd40787a402"
+      }
+    },
+    {
+      "data_version": "cc8f4d5597573e44ad6a10889833006e656d3e69017e5712375d9dd9c52fdc51",
+      "metrics": {
+        "actual_disk_bytes": 2257194336,
+        "cpu_seconds": 12.002689541999985,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 16.608679242024664
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "f357683c4f2776f2239306859b9ad4bec7c5243b6333c862674d96f8435f4f7b",
+          "shape": [
+            51188,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "9c68101b759d0e00634b5bbed1d64f71256f0687a33167dc0a6186baeb9a2fc5",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "0fc0ffaec5f842b3c475ed2d6db55153bdb648d28158f7e69ffe696b0fdee900",
+          "shape": [
+            51188
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "ef6ebc689a2638e7c26ffbc1b43e8f1cf58f586138edf8769e3ed106a7a41a7e",
+          "shape": [
+            51188,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "e164be900966211c2901bb2fc68e7b88d3bf6b60fb769085b878eab6c9aba375",
+          "shape": [
+            51188,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "8343832106c876cc7f3394dcc12b8a1f83d663472e7802887844a2a0281d6c2a",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "fbd2157170f9720c292f4eab5d9d32be30a5da4d4776eacf14440607e80d70a1",
+          "shape": [
+            51188,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "d3740ce35a3ec94b68f98f9ec53bce9733c2cf8c35143bbe06c1cc20194bb758",
+          "shape": [
+            51188
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "a899bbabae436f0bd9680073291e689e22861af1191681e149b40d0da19e8274",
+          "shape": [
+            51188
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "a5d2c268fa4752af7b72e40c4f72311120911b83f38c29894b95c3b78d20c246",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "369875f770b09b30224ca5b01fc94fef517c62d363c0bf17fea7926ed8d3dae8",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "b4618c53ce80c3d565bd010b1bef27183b24b7221187f409abe642f046a239ac",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "086dca9a701ddbb44903d30cfa8528be7214c3fc957591d260b97a13f4c64759",
+          "shape": [
+            51188,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "b8b83e16065458e2301ff6f5326512a25c03d348033956bea93b62bab9836ef7",
+          "shape": [
+            51188,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "0f16e8c0b9b018826fd69cfcceac6d7029704167b22babe5f6346b189f37f618",
+      "product_id": "LINK-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/LINK-USD/manifest.json",
+        "sha256": "762baaa79c41a0d576c4e3b7fd33fb4020133a91b99328b818874e805fe34db3"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/LINK-USD/metadata.json",
+        "sha256": "6702b8843ce04c6399b0efbc01f1f7b3f906a7f5baaf838a2b0f160ee3c434a1"
+      }
+    },
+    {
+      "data_version": "18d94328bd1b121c94f9553d0de00f855227b2242be704faf9eb4c75b97d90a6",
+      "metrics": {
+        "actual_disk_bytes": 1496386876,
+        "cpu_seconds": 7.236297804999992,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 10.30389348801691
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "7694a5692d84ec5c15fa815026910dda92d5f5e70f3c4738050814a4350456eb",
+          "shape": [
+            33933,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "92b6ab5e8ea8216a21564448dd830380bb5239f131dd44342818acf91624a074",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "5be388cd1a06b1ea0429f9632113bd37bf198b1b0e98b2a4a8f50964cffeb71c",
+          "shape": [
+            33933
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "7cff272e8794beb1e90dc5c8dd2cf924eefcd0abd3cb9f27540e1f65ca835f05",
+          "shape": [
+            33933,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "4621e35eaea4f630cfd7166a659a70492a6bb908cfda7fdf45bffabc6ecb23a6",
+          "shape": [
+            33933,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "8f4d74710002a82fa1e360a75c632f875dd70a41e76083881aa7f5e9c344b84a",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "3be4ecc24c48b2fd20f8e9bf8951410820568fffe409e555c8d0323ea0de029b",
+          "shape": [
+            33933,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "bb6570e5673c2d5fcbd719ae6c7d6d49fe6bdb67b9718a400144af18fdd5cba8",
+          "shape": [
+            33933
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "d7e8f3ea92e8eddf59dcd93ee295cdf6abb8d1f7665cd83cc0f8180ee87c4d53",
+          "shape": [
+            33933
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "6d2d96fa75006372ef10475376d849ec56b14494cb174d0122f976a13694a951",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "124d95a1e3888194489c95906599677c1c7d429cd5346b0fb759a17707ef8420",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "70fc2b2c5ac08fe69c966d277082cb4cab827f3ab58fbbfeb92bc9ba46f00979",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "b3e86568a88aedfaf9be4c6a32ebe0de89a5e272f6893fb82228cf14992f32d1",
+          "shape": [
+            33933,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "f72044a40ec3d6f0b00a66ef5159067aa1c8e619baa8ab2497403905732e241d",
+          "shape": [
+            33933,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "6af988027cf60c0d1b957f2f06ca52d6d0e3e5e7b749dbebd0efdccbf5750c5d",
+      "product_id": "SOL-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/SOL-USD/manifest.json",
+        "sha256": "98ed1886cfa4b5d680c58350ef641d4ef8c2348da462b845b2cee432b864c04b"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/SOL-USD/metadata.json",
+        "sha256": "409b316d7db616ef6572a254ba5185a3fa084071aad35407c89cb785077b32e1"
+      }
+    },
+    {
+      "data_version": "91b0a75984a41d50f00a359cbdc1a2854585e89f215f23106dab5f4c2e0aac4d",
+      "metrics": {
+        "actual_disk_bytes": 1302470260,
+        "cpu_seconds": 6.705211222999992,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 9.389935985964257
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "f6908d62001520d0d2304381b34ebf68fb6979c96218322e4c22421461248f25",
+          "shape": [
+            29535,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "e9b89daef2bceb0ee84e2340074ce4d29978b6ac8b81343e0c91a02229572afe",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "6ddae59111065b032a7f154393e4825b617a472fa97e9fc7f150f6c84483c902",
+          "shape": [
+            29535
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "0451de86e7abe64dfdaffd1a2e27d5f4fd3eea94aa2cbcbac9ddb8ae70f3fc23",
+          "shape": [
+            29535,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "d264949e2714262f82f4f2b2fd38a80edd8d9c1d1fa0c59c50e8b801d135b118",
+          "shape": [
+            29535,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "504b5ee43c9a31b21702f9b21e0aa7855b5d4dd0a80c8e8b5f65e64fef0c5c39",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "32e0cdd2eb1c65840020a7c0c94503dcd7ab57b1ff505302eb1157e8a5c595db",
+          "shape": [
+            29535,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "307c19fc09d8da1a1f04c11f76b1f5dea706661334b19cb4072ca7c0e36c12df",
+          "shape": [
+            29535
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "7a7c2523725ef0947f9ce625c3cf6782975e19d9316d6ab41c7d3d67ebf56952",
+          "shape": [
+            29535
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "b175b16882bf8c8f3f6a1378f98f154d06329073a1e48ba4289181795c4b20e1",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "6a16cd88b09a72cf69360dea4be43dd7deb5420c0157fd09478dc785f4f4a4a8",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "91e1622bf57020fd5c55dbb5dcabf8720fe9ea7269616d1b9cfaf3ec47f6bbf9",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "13497400ac72ee62d1ef379f788dfd91aca205e80c880728c045ffc44a3521d7",
+          "shape": [
+            29535,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "8b2fbc224f92bdda2105f48ab515a4bdf1d31f88bf045786e878c55263af0bc6",
+          "shape": [
+            29535,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "6e884478436617d4350b170357cbec7f52cce29cc8c5ea285953cf232687c3da",
+      "product_id": "AVAX-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/AVAX-USD/manifest.json",
+        "sha256": "45b2aeb693da8547c11e9b6f499ee8a4177f026ea7f974659b2e8fc8fcc4ed76"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/AVAX-USD/metadata.json",
+        "sha256": "97eaf7c4389a166a5e9eb4ba98728040becab7263f8a21e3c5c8d2695534a6e0"
+      }
+    },
+    {
+      "data_version": "0a90623e46a09bf161637b30c596c050f41286bff02313dce30236d57f40f102",
+      "metrics": {
+        "actual_disk_bytes": 1497004164,
+        "cpu_seconds": 7.05635819400004,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 10.15398196404567
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "5dced6d77ff61a288ca6c88c9128a078287d713d305b9659efe351dcb864a55f",
+          "shape": [
+            33947,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "06a497a42641ce5f1d14d42c89b5756e2c74ce2f6fe9d858d753f954f63d6c9a",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "b5eee9ec952a7ba1b4bc7db96e301f8ace252ffcf541eb95c83c926036e9c20d",
+          "shape": [
+            33947
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "db687e6a9258286b8008734ef865c5aab23add59e16688c2cc0dee685c79f8ab",
+          "shape": [
+            33947,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "eb6d68fbe7451b775742c50572052e7a02cfe73b2455d281a74c92d61c3230a8",
+          "shape": [
+            33947,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "744300852d2f8007cfb3e0df83a43e0174cb988a669f61d55cc8db7ea8b3ceb1",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "c14e2e3dd081736c96061bd6281b227265cd190d9af1c1c8497a15fc3d036ef0",
+          "shape": [
+            33947,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "539d25d1e6b9f3c19220e0338f57fbf1d437d35a15eac88cb38ca2c1b8670e10",
+          "shape": [
+            33947
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "bec22f2fe4e496c561a8cdb45cb5807aa9560b24fd1ee952250dc0fa13bbff69",
+          "shape": [
+            33947
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "093623596de0c008317961a690d048ba8a31207175d1b2a0e2a91e550cca713b",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "9e42ef3e4561d807d42c02f6b556f66c925e746a866955cb1f2074b897121f25",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "55dd499800577264e99aa6b08bbb2d199124eab08d7acf9f047a605600015108",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "663fef4db9aaf781d4407d99eae3d8848f85cc3ab6476175bbf479a7847b415a",
+          "shape": [
+            33947,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "60f7b6cbe62450cf42fe87e056dd5ed9fd2a69e68449ea5ed89ef1e4746cd075",
+          "shape": [
+            33947,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "27982c247ba7fc6bfd6fa5638dc5b3e7bff69d4efba6f033a3adf9d0cb81d78f",
+      "product_id": "DOT-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/DOT-USD/manifest.json",
+        "sha256": "d29bf2d0a60df4f64ade9750b2e647df936e94878dc7079990c2af50ea8a0010"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/DOT-USD/metadata.json",
+        "sha256": "3a957f3bba38d2cab652ecf8e73bb230c1b878d144791216b9bddbc2f9bc00df"
+      }
+    },
+    {
+      "data_version": "c561c01d4536edf0d8c5065a8fc80a15bbac7942aa205dd21f0218337f112660",
+      "metrics": {
+        "actual_disk_bytes": 1884220108,
+        "cpu_seconds": 9.64490011600003,
+        "process_peak_rss_bytes": 2912944128,
+        "wall_seconds": 13.266400545020588
+      },
+      "payloads": {
+        "features": {
+          "dtype": "float32",
+          "sha256": "d9aeb5fe285cdf4e13369af8e835e2779c5948d4e9d52da83a9e4af4475f895b",
+          "shape": [
+            42729,
+            880,
+            10
+          ]
+        },
+        "fit_counts": {
+          "dtype": "int64",
+          "sha256": "a340e386704e0627b7008f65e80f21fe1f292e643d2d083cf193a0cc00af7bae",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "forecast_available_at": {
+          "dtype": "int64",
+          "sha256": "74a94e026db0bad78b7344d88e7dfead5b1b81f50adb8066ce40b5389f6cc203",
+          "shape": [
+            42729
+          ]
+        },
+        "label_available_at": {
+          "dtype": "int64",
+          "sha256": "3c9869783baf1e072b56cde08e55bbb164a350768622278a444f68c9453f96c5",
+          "shape": [
+            42729,
+            3
+          ]
+        },
+        "label_endpoints": {
+          "dtype": "int64",
+          "sha256": "a5aa72c78b7ca2b9991285b0dda19ec3b5ee72f7329cc68cb98fe7c715da37e5",
+          "shape": [
+            42729,
+            3
+          ]
+        },
+        "mean": {
+          "dtype": "float64",
+          "sha256": "92a23a5607e399d7c48e7b7fa7c63d8cd43256ad9bf8da9cd63cddbdf05783b2",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "missingness": {
+          "dtype": "bool",
+          "sha256": "8426c3f447464250b9a7e81e5c46df773e00e4b333df963791a239262480c522",
+          "shape": [
+            42729,
+            880,
+            10
+          ]
+        },
+        "origins": {
+          "dtype": "int64",
+          "sha256": "6e06730832d648793a8c2d782e709b5367b5b4a06e5f13cd1997e725259b9a0a",
+          "shape": [
+            42729
+          ]
+        },
+        "partitions": {
+          "dtype": "int8",
+          "sha256": "7ae3b32e825b2cd5391ea42155c7c27df675f0a87051f871f030120fbbb3fd07",
+          "shape": [
+            42729
+          ]
+        },
+        "std": {
+          "dtype": "float64",
+          "sha256": "df4b971d51769880e2340a05e0f7fde24cb75ca491abe10910357ef45fa92124",
+          "shape": [
+            880,
+            10
+          ]
+        },
+        "target_counts": {
+          "dtype": "int64",
+          "sha256": "bedc0e8fb7cfb847ce27bcf67fe78e2d62f49880dc5ce2023fda852ff658492a",
+          "shape": [
+            3
+          ]
+        },
+        "target_scales": {
+          "dtype": "float64",
+          "sha256": "40786f91f695c04a24b35d0a7ff1cac39f1414947e5a9e5798a007f790f8bff1",
+          "shape": [
+            3
+          ]
+        },
+        "targets": {
+          "dtype": "float64",
+          "sha256": "44cef954559123e4d350cf0210fec788946ced0a61ab120ad1398ff1c370ed8b",
+          "shape": [
+            42729,
+            3
+          ]
+        },
+        "validlabels": {
+          "dtype": "bool",
+          "sha256": "5741608fec42c0cbd7293daa5345a93ba91e56645c3919c46db5c5e66274d789",
+          "shape": [
+            42729,
+            3
+          ]
+        }
+      },
+      "preprocessing_hash": "97c44e01cc0dd9a4c23de98ee19c603e139d8cc07b111d2e5ef1c82a4acdd2c0",
+      "product_id": "ATOM-USD",
+      "source_manifest": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/ATOM-USD/manifest.json",
+        "sha256": "3c44a377686cd25afac2c0e0932d78b4067c5ee2f258122a925c3ca77b37e1af"
+      },
+      "status": "complete",
+      "store_metadata": {
+        "path": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1/ATOM-USD/metadata.json",
+        "sha256": "8d5cbb100d26e032473ecd8c2a4681ae8fe44189fd920c5ce703da228c683241"
+      }
+    }
+  ],
+  "receipt": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/multiasset-expansion/resume/c7384102-8981-4f31-b775-568a5a97ae2f/receipt.json",
+    "sha256": "1044ae91632eec67a23f308520827ac101aa37f04f509ce3c2c2bb4e8c841dfc"
+  },
+  "registry": {
+    "path": "/home/linde/Desktop/crypto-predictor/data/coinbase-expanded-5m-v1/registry.json",
+    "sha256": "ff473ba0aeda3373760348b631aa588f2550b46ccd4f8ff0d51eb6f87e201147"
+  },
+  "registry_sha256": "ff473ba0aeda3373760348b631aa588f2550b46ccd4f8ff0d51eb6f87e201147",
+  "requested_products": [
+    "LTC-USD",
+    "BTC-USD",
+    "ETH-USD",
+    "BCH-USD",
+    "XRP-USD",
+    "ADA-USD",
+    "DOGE-USD",
+    "LINK-USD",
+    "SOL-USD",
+    "AVAX-USD",
+    "DOT-USD",
+    "ATOM-USD"
+  ],
+  "schema": "multiasset-artifact-index-v1",
+  "scope": "dataset-only; no H2 target materialization or scoring",
+  "source_end_exclusive": 1751328000,
+  "source_sha256": {
+    "crypto_predictor/coinbase.py": "0a7c2eb24e9174b2a853beb79ac837bf2807eca69f64b442d59599db32bce7a4",
+    "crypto_predictor/coinbase_highres.py": "d66f0815307bf02f2474beda5b72b1303a86e87490ebb4a990cbb7d478071a27",
+    "crypto_predictor/contracts.py": "0533c518285151a60e546a1b8da64d04d75ca9cdd76789c31e13c2276cb3f9e5",
+    "crypto_predictor/highres_contracts.py": "3491b88ba8897abb65557097410cf21d1f965fdb8685aa3865985d103c785113",
+    "crypto_predictor/highres_features.py": "a6f6bde6c279248ba2d29424344f2312d7e9ccdef998b3bfc3f22b5743621993",
+    "crypto_predictor/multiasset_acquisition.py": "d10fae918e387d15ad31868d064e01912ecb4d0c338890ce98ca7670634278a1",
+    "crypto_predictor/multiasset_contracts.py": "2b499c4503cf91b0fcc91d089ddac9040fa62d5110248585ac00a9c917d0798a",
+    "crypto_predictor/multiasset_ingestion.py": "17ad0f19cccb42662510bad99965b4b718af3ca3c69d3f7816df38c974cbebf1",
+    "crypto_predictor/multiasset_store.py": "1739bc6fd7ebc55dd406262318cbf319bf52f478f82bbf7d6abc725b12d8731f",
+    "crypto_predictor/pilot_contracts.py": "61c1b6149a544d08b48f21d7562636bf2ad41fd7c04d37f0e810235ec3a0d8f2"
+  },
+  "store_root": "/home/linde/Desktop/crypto-predictor/data/multiasset-history-60d-v1"
+}

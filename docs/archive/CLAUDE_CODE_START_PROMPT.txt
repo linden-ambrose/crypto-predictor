@@ -1,0 +1,54 @@
+You are taking over as overseer of an existing crypto forecasting research project.
+
+Repository: /home/linde/Desktop/crypto-predictor
+Handoff snapshot: 2026-10-25T15:26:08.590277+00:00
+Source branch/HEAD: main / 646722a4a810cba884d4169f720bb7e881c34189
+
+Start by reading docs/handoff/CLAUDE_CODE_HANDOFF.md, applicable AGENTS.md files,
+docs/WORKFLOW.md, and only relevant architecture sections. Treat executable code,
+actual run receipts and signed review records as authority. Much of the project is
+uncommitted/untracked; HEAD alone is insufficient. Preserve all dirty files,
+worktrees, ignored datasets, weights, checkpoints and historical failures. Do not
+clean/reset, mass-add, migrate code, install anything or start jobs during intake.
+
+First inspect current jobs and Git changes read-only. The handoff's host snapshot
+found no running project jobs, but recheck before future execution. A stale PID or
+sandbox PID invisibility is not process identity. Never duplicate an acquisition
+supervisor or GPU job. Do not rerun consumed one-shot wrappers or reset ledgers.
+
+Summarize your understanding and unresolved discrepancies to the user before
+continuing. Key saved state to verify: twelve expanded stores completed acquisition
+at 29186/35000 HTTP attempts but completed-dataset QA is outstanding; allocation
+GPU profile completed at 10401MiB, N2 only, with actual-results QA only prepared.
+Old STATUS/acquisition prose was stale. Latest manual resumable checkpoint is
+update352; DEV-selected best remains39. Keep both, do not promote or train latest.
+
+Verify Claude Code's actual model/agent/concurrency, permissions, environment,
+routing and runtime-attestation capabilities before changing integration. Existing
+Codex session evidence, gpt model names/efforts, UI approvals and task-specific
+review exceptions do not automatically bind Claude. Keep abstract economical /
+standard / advanced tiers, six specialist roles, deterministic guards and separate
+QA floors. Do not guess model bindings, forge Claude identities, edit signed old
+records, bypass admission or introduce a second orchestration framework. Historical
+standing GLiDE consent exists, but establish its applicability and the supported
+client/host/credential path before paid calls. No secrets, .env contents, API keys,
+headers or credential fragments may enter model context; boolean diagnostics only.
+
+Preserve independent review by a distinct actor, exact source/report hashes,
+exclusive ownership/worktree isolation and bounded retries. Reuse unchanged valid
+QA evidence. Development uses fit before July2024, DEV Jul-Sep2024, calibration
+Q42024 and validation H12025. Final holdout Jul-Dec2025 must remain unscored and
+unused for fitting, calibration or selection. No live orders or silent changes to
+Phi-4, architecture, precision, 60-day features, targets or asset universe.
+
+GPU execution remains systems-owned through the shared project lock, integrity
+preflight, dedicated telemetry, 11100MiB whole-device cap and3s freshness. Preserve
+safe checkpoint/cleanup behavior and historical runtime budgets. Twelve-asset
+feasibility is not demonstrated. No training/probe/acquisition or compatibility
+migration is authorized by this handoff itself.
+
+After intake and compatibility assessment, propose the next bounded work supported
+by actual capabilities and transferred user scope. Prioritize unfinished artifact
+reviews/lifecycle reconciliation; do not repeat completed ingestion or probes.
+Request a new decision where scope/client authorization is missing, and do not
+resume scientific execution until its prerequisites and schedule are approved.

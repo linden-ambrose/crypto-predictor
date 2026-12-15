@@ -1,0 +1,106 @@
+{
+  "version": "ltc-explicit-process-continuation-v1",
+  "parents": {
+    "latest": {
+      "path": "/home/linde/Desktop/crypto-predictor/.worktrees/systems/runs/ltc-highres-constant-adamw/training/latest.pt",
+      "sha256": "44000843118204ce0ce798d5992e9bb788a5df0c7dcab38630ae63548d0dd6d6",
+      "update": 27
+    },
+    "best": {
+      "path": "/home/linde/Desktop/crypto-predictor/.worktrees/systems/runs/ltc-highres-constant-adamw/training/best.pt",
+      "sha256": "bf327b39b53d306b28267cebb22d78991e51f7fc07b13f4df3cb1434ab6bd3b6",
+      "update": 26
+    }
+  },
+  "original_schedule": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/constant-adamw/schedule.json",
+    "sha256": "0e27b354efcb96c22a30d2e37b75547418f3a515a32210ec26fe0f2bc7639626"
+  },
+  "config": {
+    "path": "/home/linde/Desktop/crypto-predictor/.worktrees/systems/configs/ltc_process_continuation.json",
+    "sha256": "f149f3430ff6221a3c9db6d16a6f69eb4dcf1f394aa77e44c9cc06d68d6358cf"
+  },
+  "authorization": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/process-continuation/authorization.json",
+    "sha256": "6b4435e7bcf280667cc63ec36673ef90c93b03e39a1546dabb68691f248851cb"
+  },
+  "approved_core_receipt": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/gpu-accumulation/code-qa-receipt.json",
+    "sha256": "405e718c439bf018faba36d6ea8e79dac9183739ea62e97dd2d7057749e5ffa6"
+  },
+  "original_sources": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/gpu-accumulation/baseline-source",
+  "current_source_hashes": {
+    "crypto_predictor/highres_full.py": "c3ad2da61f3e9fc2bd08ec469cbb58ecdb58d1f8230bb7926d05ecdbd1bf2d57",
+    "crypto_predictor/highres_model.py": "900e60d9cc17c839ed59951faa75049c3addde3bae297c7205c31eff25525bed",
+    "crypto_predictor/highres_features.py": "a6f6bde6c279248ba2d29424344f2312d7e9ccdef998b3bfc3f22b5743621993",
+    "crypto_predictor/highres_contracts.py": "3491b88ba8897abb65557097410cf21d1f965fdb8685aa3865985d103c785113",
+    "crypto_predictor/mean_variance.py": "72bebfbe0602fab84ccc1f16dbc94ad6f62bf4629118d56d80a8fb64fd075ba0",
+    "crypto_predictor/phi4_schedule.py": "9d103e75c4068bd0aa8c15c16c9e14881203f9407ea36536828b2dcab2b8836e",
+    "crypto_predictor/ltc_target_comparison.py": "8416110167b483809269d9ee80b3377c78583c37be696131c0289f3e112a2d21",
+    "crypto_predictor/highres_memory.py": "0bf3877e1a28a3673ba0907ba63d3de44ecca436e72a62edec38b31f5b6243cc",
+    "scripts/highres_probe.py": "792901258e4e5e5fa279b5cd39791576a980db9fe071f5195695d2a7575c113c",
+    "scripts/phi4_probe.py": "768cea01447f8db7f916af9f60607d6b1f5b88dc8164a2d34c76703ab11679d0",
+    "scripts/gpu_probe.py": "39db0e27477feedbbb8f6d4f938af9b23d1163f00bdadf6bc306c04165d7d550",
+    "crypto_predictor/systems.py": "da5cff23bf2caea46df3b72a535cd371533200fef4eed418ae00c8ab0ae12b5a",
+    "crypto_predictor/highres_telemetry.py": "2d72a4c0a67e65e0f9dcddc3a077009ff8714fa18940de46239e47c4cd9e3d38"
+  },
+  "data": {
+    "data_version": "b5d878af98fd44049d3b96d1c584000e5bf2b383e2f8b0c803712533e3db4a72",
+    "layout_hash": "e62f4c9fe06977b8818bf40c8d43c688167979ac5246ed74f1226038e5276636",
+    "preprocessing_hash": "ba768a8dd60f8562e8bba3ce6e70b5513e8ed08d56f8008fc44af99b6e94ed4f"
+  },
+  "store": "/home/linde/Desktop/crypto-predictor/data/ltc-history-60d-v1",
+  "weights": "/home/linde/Desktop/crypto-predictor/weights/phi4",
+  "alignment": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/full-data-plan/targets/alignment.json",
+    "sha256": "d3317f8d02afbace9c40f7e9870a8f7b3d3e073c06765a3b104d1411a9d14c01"
+  },
+  "qa_replay": {
+    "path": "/home/linde/Desktop/crypto-predictor/tests/qa_ltc_full_predictions.py",
+    "sha256": "081238dc0d941fa83c0d5ad3ea30ec62a4c78a8852833cd6675fda2d531fa3b2"
+  },
+  "baseline_predictions": [
+    {
+      "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-resume/baselines/baseline-predictions.jsonl",
+      "sha256": "3eae4eef52d8b2e2065d2105425adeeee1a5c3bbb2ef22f962739c170c6d0e69"
+    },
+    {
+      "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-first-real/small/predictions.jsonl",
+      "sha256": "19b67e1baa3c3b37b68199f348c5eee57fd4dd5f01e210f7823d101b9ccf1d3c"
+    },
+    {
+      "path": "/home/linde/Desktop/crypto-predictor/runs/phi4-bounded/training/predictions.jsonl",
+      "sha256": "0d2ebf3a010a3c42dcdf254e3004c1d518a1c12e14fc0d4a42bb53e38cef9885"
+    }
+  ],
+  "output": "/home/linde/Desktop/crypto-predictor/.worktrees/systems/runs/ltc-highres-process-continuation/training",
+  "approval_receipt": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/process-continuation/code-qa-receipt.json",
+  "limits": {
+    "train_dev_seconds": 2400,
+    "overall_seconds": 3600,
+    "process_hard_seconds": 3590,
+    "cleanup_reserve_seconds": 10
+  },
+  "remaining": {
+    "origins": 6204,
+    "updates": 25,
+    "development_updates": [
+      39,
+      52
+    ],
+    "final_origins": 60,
+    "final_valid_cells": 178
+  },
+  "approved_monitoring_receipt": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/telemetry-process/code-qa-receipt.json",
+    "sha256": "918b5df89a068084bc76a4fdee46cf2ff37f96e8c8466b8235dc28c728da3863"
+  },
+  "approved_adapter_receipt": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/gpu-continuation/code-qa-receipt.json",
+    "sha256": "84a437bf30109639536559691b7fc335dc4a49e76c9df355b26dcd894dba0a57"
+  },
+  "parent_telemetry_source": {
+    "path": "/home/linde/Desktop/crypto-predictor/runs/ltc-highres/telemetry-process/approved-source/highres_memory.py",
+    "sha256": "9c6854234fec7b991a8e83b201be33a9a2cdb18004ad47edd0d789b6b4dccb1a"
+  }
+}

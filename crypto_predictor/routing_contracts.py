@@ -11,13 +11,13 @@ TIERS = ('economical', 'standard', 'advanced')
 RISKS = ('low', 'medium', 'high', 'critical')
 SPECIALISTS = ('data', 'baselines', 'model', 'systems', 'qa', 'decision')
 MODES = ('single', 'parallel', 'sequential')
-ESCALATIONS = ('retry_new_evidence', 'upgrade_model', 'clarify', 'stop')
+ESCALATIONS = ('none', 'retry_new_evidence', 'upgrade_model', 'clarify', 'stop')
 HAZARDS = ('temporal_leakage', 'label_availability', 'data_integrity', 'missingness',
            'provenance', 'final_holdout', 'loss_calibration', 'gradient_path',
            'frozen_weights', 'gpu_lock', 'orphan_processes', 'credentials',
            'authorization', 'paid_service', 'portfolio_accounting', 'execution_assumptions')
-SOURCES = ('glide', 'cache', 'fallback:no_key', 'fallback:api_error', 'manual')
-SCHEMA_VERSION = '1'
+SOURCES = ('glide', 'cache', 'fallback:no_key', 'fallback:live_disabled', 'fallback:api_error', 'manual')
+SCHEMA_VERSION = '2'
 
 class ContractError(ValueError):
     """Invalid data; messages never echo rejected payloads or secrets."""
@@ -32,7 +32,7 @@ def safe_text(value, limit=512):
     secret = os.environ.get('FASTINO_API_KEY')
     if (secret and secret in value) or re.search(r'(?i)(bearer\s+\S+|(?:api[_-]?key|password|secret)\s*[:=]\s*\S+)', value):
         raise ContractError('Sensitive metadata is not permitted')
-    if '\x00' in value:
+    if re.search(r'[\x00-\x1f\x7f]', value):
         raise ContractError('Control bytes are not permitted')
     return value
 
@@ -109,6 +109,24 @@ class Subtask:
         return cls(safe_text(d['task_id'],80),enum(d['owner'],SPECIALISTS),paths(d['files']),strings(d['dependencies'],80),d['gpu'])
 
 @dataclass(frozen=True)
+class Operation:
+    """A fixed capability request, never commands, code or caller-granted tools."""
+    type: str
+    hostname: str
+
+    @classmethod
+    def parse(cls, value):
+        exact(value, ('type', 'hostname'))
+        if value['type'] != 'inspect_dns':
+            raise ContractError('Only inspect_dns has a diagnostic implementation')
+        host = safe_text(value['hostname'], 253)
+        labels = host.split('.')
+        if (len(labels) < 2 or any(not re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?', label) for label in labels)
+                or re.fullmatch(r'[0-9.]+', host)):
+            raise ContractError('DNS resource must be a canonical hostname, not a path, address or code')
+        return cls('inspect_dns', host.lower())
+
+@dataclass(frozen=True)
 class Task:
     task_id: str
     task_type: str
@@ -126,12 +144,13 @@ class Task:
     gpu: bool = False
     review_of: str | None = None
     failure: Failure = field(default_factory=Failure)
+    operation: Operation | None = None
 
     @classmethod
     def parse(cls,d):
         required=('task_id','task_type','objective','acceptance','components','owner','worktree',
                   'risk','hazards','complexity','testability')
-        optional=('dependencies','subtasks','gpu','review_of','failure')
+        optional=('dependencies','subtasks','gpu','review_of','failure','operation')
         exact(d,required,optional)
         task_id=safe_text(d['task_id'],80)
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,79}',task_id):raise ContractError('Invalid task ID')
@@ -141,7 +160,7 @@ class Task:
         for h in hazards:enum(h,HAZARDS)
         if len(set(hazards))!=len(hazards):raise ContractError('Duplicate hazards')
         subs=d.get('subtasks',[])
-        if not isinstance(subs,list) or len(subs)>4:raise ContractError('Invalid subtask list')
+        if not isinstance(subs,(list,tuple)) or len(subs)>4:raise ContractError('Invalid subtask list')
         acceptance=strings(d['acceptance'],240)
         if not acceptance:raise ContractError('Acceptance criteria required')
         review=d.get('review_of')
@@ -153,11 +172,16 @@ class Task:
               enum(d['complexity'],('simple','ordinary','complex','ambiguous')),
               enum(d['testability'],('mechanical','mixed','judgment')),
               strings(d.get('dependencies',[]),80),tuple(Subtask.parse(x) for x in subs),gpu,review,
-              Failure.parse(d.get('failure',asdict(Failure()))))
+              Failure.parse(d.get('failure',asdict(Failure()))),
+              Operation.parse(d['operation']) if d.get('operation') is not None else None)
         if len(json.dumps(t.to_dict()))>7000:raise ContractError('Task metadata exceeds compact budget')
         return t
 
-    def to_dict(self):return asdict(self)
+    def to_dict(self):
+        value = asdict(self)
+        if self.operation is None:
+            value.pop('operation')
+        return value
 
 @dataclass(frozen=True)
 class Decision:

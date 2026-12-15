@@ -111,7 +111,7 @@ Latency is an explicit assumption, never measured historical publication.
                        tuple(asset_ids),data_version,meta)
 
 
-def build_pilot_arrays(cache_dir,latency_seconds=60):
-    opens,candles,manifest = load_candles(cache_dir)
+def build_pilot_arrays(cache_dir,latency_seconds=60, *, assets=ASSETS):
+    opens,candles,manifest = load_candles(cache_dir, assets=assets)
     return build_arrays(opens,candles,tuple(manifest['asset_ids']),manifest['data_version'],
                         {'manifest':manifest,'cache_dir':str(cache_dir)},latency_seconds)

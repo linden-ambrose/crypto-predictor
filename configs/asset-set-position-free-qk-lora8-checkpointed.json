@@ -1,0 +1,43 @@
+{
+  "model_class": "crypto_predictor.asset_set_checkpointed.CheckpointedAssetSetPhi4Model",
+  "config": {
+    "input_size": 17600,
+    "hidden_size": 5120,
+    "horizons": [
+      3,
+      24,
+      168
+    ],
+    "attention_mode": "position_free_full",
+    "adapter_rank": 8,
+    "adapter_alpha": 8,
+    "adapter_dropout": 0.0,
+    "variance_floor": 0.0001
+  },
+  "registry": [
+    "coinbase_exchange:LTC-USD",
+    "coinbase_exchange:BTC-USD",
+    "coinbase_exchange:ETH-USD",
+    "coinbase_exchange:BCH-USD",
+    "coinbase_exchange:XRP-USD",
+    "coinbase_exchange:ADA-USD",
+    "coinbase_exchange:DOGE-USD",
+    "coinbase_exchange:LINK-USD",
+    "coinbase_exchange:SOL-USD",
+    "coinbase_exchange:AVAX-USD",
+    "coinbase_exchange:DOT-USD",
+    "coinbase_exchange:ATOM-USD"
+  ],
+  "backbone": {
+    "checkpoint": "microsoft/phi-4",
+    "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+    "quantization": "nf4_double_quant",
+    "compute_dtype": "bfloat16",
+    "frozen": true
+  },
+  "experiment_status": "memory-feasibility only; no real-data fitting",
+  "preprocessing": "required per-asset fit-only state supplied externally; never fit evaluation data",
+  "model_kwargs": {
+    "activation_checkpointing": true
+  }
+}

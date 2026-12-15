@@ -2,6 +2,7 @@
 import torch
 from torch import nn
 from torch.nn import functional as F
+from .mean_variance import MeanVarianceHead
 
 
 class OrderedQuantileHead(nn.Module):
@@ -42,7 +43,8 @@ def identity_indices(asset_ids, batch, assets, n_assets, device):
 
 class NumericalAttentionModel(nn.Module):
     def __init__(self, n_scales=3, n_features=10, n_assets=2, hidden=32,
-                 n_heads=4, variant='independent'):
+                 n_heads=4, variant='independent', output_mode='quantile', initial_variance=1.,
+                 variance_floor=1e-4):
         super().__init__()
         if variant not in ('independent', 'joint'):
             raise ValueError('variant must be independent or joint')
@@ -60,7 +62,11 @@ class NumericalAttentionModel(nn.Module):
         self.feedforward = nn.Sequential(nn.Linear(hidden, hidden * 2), nn.GELU(),
                                          nn.Linear(hidden * 2, hidden))
         self.norm2 = nn.LayerNorm(hidden)
-        self.head = OrderedQuantileHead(hidden)
+        if output_mode not in ('quantile', 'mean_variance'):
+            raise ValueError('output_mode must be quantile or mean_variance')
+        self.output_mode = output_mode
+        self.head = (OrderedQuantileHead(hidden) if output_mode == 'quantile' else
+                     MeanVarianceHead(hidden, initial_variance=initial_variance, variance_floor=variance_floor))
 
     def forward(self, features, missingness, asset_ids=None, asset_valid=None):
         values, missing = numerical_values(features, missingness)

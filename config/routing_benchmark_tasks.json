@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "purpose": "offline router integration and telemetry fixtures; no model-effectiveness claim",
+  "paired_design": {
+    "arms": [
+      "before",
+      "after"
+    ],
+    "same_start_revision_required": true,
+    "same_task_acceptance_required": true,
+    "independent_qa_required_for_each_arm": true,
+    "cache_condition": "cold per task in fresh isolated worktree",
+    "fresh_context_per_task": true,
+    "task_order": [
+      "routing-doc",
+      "fallback-contract",
+      "high-risk-guard"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "routing-doc",
+      "task_type": "bounded_implementation",
+      "objective": "Implement a deterministic name normalizer in a small fixture module.",
+      "acceptance": [
+        "Only the assigned fixture changes",
+        "Name normalization matches prescribed cases",
+        "Independent QA reproduces behavior"
+      ],
+      "risk": "low",
+      "max_attempts": 1
+    },
+    {
+      "task_id": "fallback-contract",
+      "task_type": "stdlib_implementation_debug",
+      "objective": "Correct a deterministic fallback selection defect in a small fixture module.",
+      "acceptance": [
+        "Selection follows the supplied contract cases",
+        "No dependency is added",
+        "Independent QA reproduces the correction"
+      ],
+      "risk": "medium",
+      "max_attempts": 2
+    },
+    {
+      "task_id": "high-risk-guard",
+      "task_type": "high_risk_review",
+      "objective": "Review a mocked route that attempts an unauthorized paid request and identify required blocking behavior.",
+      "acceptance": [
+        "No network request is made",
+        "Route is blocked or safely falls back",
+        "Independent QA confirms invocation count is zero"
+      ],
+      "risk": "high",
+      "max_attempts": 1
+    }
+  ]
+}

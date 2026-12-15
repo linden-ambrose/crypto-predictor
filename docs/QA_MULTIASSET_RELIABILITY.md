@@ -1,0 +1,52 @@
+# Independent multiasset reliability code review
+
+Verdict: **PASS for the frozen reliability implementation and CPU fixture scope. Actual completed dataset approval remains PENDING.**
+
+Reviewed 2026-10-20 UTC. QA task `multiasset-reliability-v1-qa`; producer `multiasset-reliability-v1`. Producer agent `/root/multiasset_reliability_v1_6955785e`; distinct reviewer `/root/multiasset_reliability_v1_qa_0d40ec96`. Producer worktree `.worktrees/data`; exclusive reviewer report worktree `.worktrees/router-qa`.
+
+Requested and runtime-confirmed reviewer identity: `gpt-6.1-sol`, reasoning `medium`, actual STANDARD. Producer requested/confirmed identity is also `gpt-6.1-sol` / `medium`. Logical advanced tier is not actual advanced execution. This review uses the exact current-user STANDARD developer/reviewer admission exception for transport, supervisor and artifact registration only. Its signed `review-exception` bookkeeping was registered without changing global floors or permissions. Route provenance is `fallback:api_error`: one failed GLiDE transport attempt, no provider retry or successful provider recommendation claimed. The reviewer made no provider call.
+
+Invocation was recorded through ROOT `.venv/bin/python -m crypto_predictor.task_router --root ROOT --config ROOT/runs/ltc-highres/scoped-config.json --state-dir ROOT/runs/task-router invocation --task-id multiasset-reliability-v1-qa --agent-id /root/multiasset_reliability_v1_qa_0d40ec96 --runtime-path /home/linde/.codex/sessions/2026/10/20/rollout-2026-10-20T06-50-42-01a158ef-56c1-7041-ae9d-fd4ee79bca2a.jsonl`. Confirmed runtime observation is `2026-10-20T10:50:44.070Z`, session `01a158ef-56c1-7041-ae9d-fd4ee79bca2a`, client `0.163.0`. No direct-spawn deviation was introduced by this reviewer.
+
+## Frozen reviewed source
+
+All SHA256 values below were independently recomputed before review completion. Architecture, workflow, routing usage, ROOT canonical `docs/experiments/MULTIASSET_DATASET.md`, producer sources/tests/docs, relevant callsites and proposed systems lifecycle report were read. No producer source was edited.
+
+| Producer path | SHA256 |
+| --- | --- |
+| crypto_predictor/coinbase_highres.py | d66f0815307bf02f2474beda5b72b1303a86e87490ebb4a990cbb7d478071a27 |
+| crypto_predictor/multiasset_acquisition.py | d10fae918e387d15ad31868d064e01912ecb4d0c338890ce98ca7670634278a1 |
+| crypto_predictor/multiasset_ingestion.py | 17ad0f19cccb42662510bad99965b4b718af3ca3c69d3f7816df38c974cbebf1 |
+| docs/MULTIASSET_RESUME.md | 167967a0f221529696f597893dee572fbb4580f7a3a7ed56d58ea368596692a5 |
+| tests/test_multiasset_acquisition.py | 93501592595dc362424423a265ed6301cce41959267ae44889943b53d3b4146b |
+| tests/test_multiasset_ingestion.py | c9760ccf5a2b53ffb0ff08a661f36d5e0b04f44b44f92cda7e918c58788037dd |
+
+Unchanged dependency evidence is reused from `docs/QA_MULTIASSET_STORE.md` and the prior acquisition review. ROOT `multiasset_store.py` remains `1739bc6fd7ebc55dd406262318cbf319bf52f478f82bbf7d6abc725b12d8731f`, `multiasset_contracts.py` remains `2b499c4503cf91b0fcc91d089ddac9040fa62d5110248585ac00a9c917d0798a`, and `highres_features.py` remains `a6f6bde6c279248ba2d29424344f2312d7e9ccdef998b3bfc3f22b5743621993`; these hashes were verified now. Prior acquisition approval applies only to its historical frozen revision; changed transport/ingestion are assessed here. Previously audited real samples/plan are historical evidence, not a newly completed dataset.
+
+## Verification
+
+Commands ran in the QA worktree with ROOT CPU `.venv/bin/python`, `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`. Explicit Python `sys.path` selected producer code; the reviewed ROOT store dependency was appended by the producer fixture harness because the data worktree does not own that module.
+
+1. `python -c 'import sys,pytest; sys.path.insert(0,"/home/linde/Desktop/crypto-predictor/.worktrees/data"); sys.exit(pytest.main(["-q","/home/linde/Desktop/crypto-predictor/.worktrees/data/tests/test_multiasset_acquisition.py","/home/linde/Desktop/crypto-predictor/.worktrees/data/tests/test_multiasset_ingestion.py","/home/linde/Desktop/crypto-predictor/.worktrees/data/tests/test_coinbase_highres.py"]))'`: exit0, **47 passed in 1.31s**. Log `/tmp/multiasset-reliability-qa/producer-tests.log`.
+2. `python -m pytest -q /tmp/multiasset-reliability-qa/test_independent.py`: final exit0, **17 passed in 0.59s**. Independently authored fixtures and log `/tmp/multiasset-reliability-qa/independent-tests.log`. An earlier sixteen-case run also passed; the final run added transitive index provenance verification.
+3. Independently recomputed all six frozen producer hashes and three unchanged dependency hashes with `hashlib.sha256`; all matched.
+
+The focused producer fixtures cover max3 charged temporary retries, unknown/certificate/permanent failures, retry success, bounded jitter/backoff, Retry-After refusal, auth, budget exhaustion, process-shared budget accounting, cache tamper/incomplete-page rejection, metadata identity, strict source bounds, half-open trim/gaps, immutable publication, shared discovery failures, validated acquisition resume, fresh receipts/logs, exhausted-asset continuation without refresh, fatal ledger/integrity stops, source/store provenance, process lock exclusion, source-freeze mismatch, complete-only index publication and cancellation receipts.
+
+Independent fixtures additionally assert durable precharge inside mocked dispatch; malformed JSON/object/OHLCV gets one charge with no page publication; 400/401/403/404/422 and TLS security errors do not retry; exact numeric jitter/backoff and HTTP-date Retry-After handling; corrupt ledger prevents every asset; preexisting incomplete store causes fatal stop; nonexhausted structured transport failures stop later assets; later invocation preserves prior logs/status/receipt bytes; changed immutable receipt is rejected; incomplete plan coverage stops before dispatch; and final index references pin receipt, approval, plan, registry, source-freeze and every product manifest/store-metadata file.
+
+## Safety findings and operational limits
+
+No blocking defect found in this frozen scope. `_request_bytes` is the only automatic retry loop, max3 attempts. Known temporary errors alone retry; each dispatch uses the precharged existing shared35000 ledger. Failure evidence and staging persist. Retry-After above60 seconds/nonfinite/invalid stops explicitly; bounded exponential jitter remains at most8 seconds otherwise. There is no nested acquisition retry. A window exhausted after three temporary attempts marks one asset failed, and the supervisor continues independent products once each. Permanent errors, malformed data, integrity failures, bad ledger and exhausted budget stop remaining products as unattempted. No incomplete source manifest or partial artifact index is published.
+
+The stable cache-root supervisor flock spans source acquisition, store verification/build and terminal receipt; a separate process is excluded. All invocations must use the same canonical operational roots. The retained legacy single-asset ingestion/downloader entrypoints do not obtain this whole-supervisor lock: resumed bulk work must use the supervisor and avoid concurrent legacy/manual writers. Existing budget/cache locks protect narrower operations. Crash after precharge consumes an attempt; SIGKILL/power loss can leave running status without a terminal receipt. Status is not a realtime budget mirror. Receipt and index publication are separate: index publication failure can leave a complete receipt and a nonzero invocation; artifact producer must verify both terminal receipt and required final index before finish.
+
+Existing complete stores pass the actual hash/schema/preprocessing loader and must match verified source data version/provenance. Source freeze covers ten executed module files before dispatch/build. The freeze must come from reviewed source; matching an arbitrary freshly generated freeze does not itself establish approval. Relevant edits require renewed review. Files changing after Python module import or during execution remain outside the supported frozen-code operating model; keep the producer source tree unchanged throughout the run.
+
+## Artifact lifecycle mapping and remaining data gate
+
+The systems lifecycle document is a proposed design, not an executable schema validator. The overseer explicitly adopted the implemented `multiasset-artifact-index-v1` layout for the next producer. Its SHA-pinned terminal receipt contains `approval:{path,sha256}` and `source_freeze:{path,sha256}`; the plan canonical digest is top-level `plan_sha256`, distinct from `plan.sha256` of exact bytes. Verification evidence resides in receipt/status/logs, source manifests and the later independent QA report, rather than an index `verification` object. The independently authored synthetic index test follows and validates this mapping. These field locations do not establish prior actual dataset verification.
+
+Index product references pin source manifests and store metadata; source manifests reference all page raw hashes/HTTP sidecars, including reused legacy LTC pages; store metadata references every array payload and fitted preprocessing. The router freezes only owned index bytes. Later artifact QA must independently rehash the entire protected transitive graph, including receipt.approval, plans, registry, every raw page/sidecar, store arrays and preprocessing, reconcile actual source identity/version and chronology, counts/exclusions/scales and populated sampling. Calling producer loaders or seeing code PASS is insufficient. Current transitive hashes must be reverified before use even if router approval remains current for the index.
+
+No actual full-history download, store build, network data request, GPU work, training, checkpoint load, scoring, H2-target materialization or order occurred during this review. Existing selected39/latest352 artifacts remain unchanged. Prior provider end-inclusive overflow raw rows remain disclosed historical evidence and are excluded from retained pre-H2 grids; this review does not claim that no out-of-scope raw bytes ever arrived. Synthetic fixtures establish implementation behavior, not market predictability or completed twelve-product data. The separately registered artifact producer and distinct artifact QA remain required and pending. Shared STATUS is overseer-owned.

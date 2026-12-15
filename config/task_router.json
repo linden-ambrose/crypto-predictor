@@ -1,5 +1,5 @@
 {
-  "policy_version": "1",
+  "policy_version": "7",
   "model_map_version": "1",
   "max_workers": 4,
   "max_task_attempts": 2,
@@ -7,13 +7,59 @@
   "provider_timeout_seconds": 10,
   "provider_max_attempts": 2,
   "tiers": {
-    "economical": {"model": "gpt-6-luna", "reasoning_effort": "medium"},
-    "standard": {"model": "gpt-6.1-sol", "reasoning_effort": "medium"},
-    "advanced": {"model": "gpt-6-astra", "reasoning_effort": "high"}
+    "economical": {
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium"
+    },
+    "standard": {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium"
+    },
+    "advanced": {
+      "model": "gpt-6-astra",
+      "reasoning_effort": "high"
+    }
   },
   "models": {
-    "gpt-6-luna": {"available": true, "efforts": ["low", "medium", "high", "xhigh", "max"], "availability_source": "current collaboration tool inventory and account-local models_cache.json"},
-    "gpt-6.1-sol": {"available": true, "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "availability_source": "current collaboration tool inventory and account-local models_cache.json"},
-    "gpt-6-astra": {"available": true, "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "availability_source": "current collaboration tool inventory and account-local models_cache.json"}
+    "gpt-6-luna": {
+      "available": true,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "availability_source": "current collaboration tool inventory and account-local models_cache.json"
+    },
+    "gpt-6.1-sol": {
+      "available": true,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "availability_source": "current collaboration tool inventory and account-local models_cache.json"
+    },
+    "gpt-6-astra": {
+      "available": true,
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "availability_source": "current collaboration tool inventory and account-local models_cache.json"
+    }
+  },
+  "operation_capabilities": {
+    "inspect_dns": {
+      "sha256": "90c733d981385e7ca5b37758d60b0f0690f6ead65a5cdc860a1cfb89d13f0470"
+    }
   }
 }

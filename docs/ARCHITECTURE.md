@@ -5,10 +5,16 @@
 Develop and evaluate this pipeline:
 
 Multiscale historical market data
-→ learned numerical embeddings for each asset
-→ cross-asset transformer processing
-→ multi-horizon return and uncertainty forecasts
-→ small portfolio decision model.
+→ trainable Litecoin numerical encoder
+→ frozen Microsoft Phi-4 transformer
+→ trainable multi-horizon return and uncertainty heads.
+
+The active proof of concept is **LTC-USD only on Coinbase Exchange**. Litecoin
+is both the sole forecast target and the sole source of market-data features.
+BTC/ETH datasets and reports remain separate historical artifacts. Peer selection,
+cross-asset attention and portfolio decision-model training are deferred; existing
+implementations are preserved for later comparison. This controlled single-asset
+scope asserts neither easier predictability nor successful/unsuccessful transfer.
 
 The selected pretrained backbone is Microsoft Phi-4 14B (14,659,507,200
 parameters), on the existing single RTX 5070 with 12 GB VRAM. Preserve this
@@ -33,11 +39,11 @@ Priorities:
 
 - One exchange and one consistent quote currency.
 - Spot trading with long/cash positions for the first simulator.
-- A small, historically eligible, liquid asset universe.
+- LTC-USD only, subject to independently verified Coinbase historical coverage.
 - Completed hourly bars as the initial observation grid.
 - UTC timestamps throughout.
 - Initial forecast horizons: 3, 24, and 168 hours.
-- Additional candidate horizons: 12 and 720 hours.
+- Defer 12 and 720 hours; initial horizons stay 3, 24 and 168.
 - 720 hours means 30 elapsed days, not a calendar month.
 - These horizons are experimental choices, not established optima.
 - No live order execution.
@@ -393,6 +399,28 @@ Decision record:
 
 ## 8. Forecasting Objectives
 
+The active LTC candidate is selectable `mean_variance`; historical `quantile`
+configuration and checkpoints remain separate comparison artifacts. Exact shared
+contract and budget: [LTC_MEAN_VARIANCE.md](experiments/LTC_MEAN_VARIANCE.md).
+Independent review is required before this candidate is promoted or fitted.
+
+For standardized targets, independent mean and variance heads predict mu and rho.
+Variance is float32 softplus(rho)+1e-4; sigma is its square root. Mean head receives
+shared features with gradients through the frozen Phi-4 transformer. Variance
+head receives detached features. Point loss is0.5*(target-mu)^2; uncertainty
+surrogate is0.5*(log(v)+detached_residual^2/v), with weight1.0 initially. Only the
+point branch updates shared features or mean parameters. Select valid cells
+before arithmetic, reject empty valid batches, and avoid shared global clipping.
+Initialization and fixed horizon RMS scales use matured fit targets only.
+
+Log point/uncertainty separately; report MAE/RMSE and proper Gaussian NLL
+separately from this deliberately separated training surrogate. Saved scales
+convert mu and sigma into original log-return units. Sigma is a predictive
+standard deviation, not an interval half-width or guaranteed confidence bound.
+Normal quantiles give empirical interval coverage/width; calibration is a separate
+calibration-period-only procedure. No expected future-price claim follows from
+exponentiating a mean log return. Measured skill/calibration remain open questions.
+
 Start with a point estimate and a specified prediction interval.
 
 Use:
@@ -607,7 +635,7 @@ to complete this milestone.
 The next milestone is a small real-data baseline experiment and a
 measured memory probe for the exact proposed backbone.
 
-## 15. Bounded learned experiment and selected Phi-4 runtime
+## 15. Historical BTC/ETH experiment and selected Phi-4 runtime
 
 Shared specification: docs/experiments/LEARNED_AND_PHI4.md. Small independent
 and joint-attention models use identical 10,857 parameters and seeds 7/19/31.
@@ -666,3 +694,165 @@ is 66 tokens; this is not a maximum-capacity claim or evidence of forecast skill
 Artifacts: runs/phi4-nf4-feasibility/manifest.json and custom-checkpoint.pt.
 Independent review of actual artifacts is recorded in QA_LEARNED_PHI4.md.
 Do not infer feasibility for larger batches, long contexts, LoRA, or full training.
+
+## Development-task routing (not forecasting)
+
+The existing overseer and six specialist roles remain the executor. Four worker
+maximum, isolated worktrees and exclusive ownership remain mandatory. Hosted
+Fastino GLiDE advises four bounded choices at task boundaries; strict stdlib
+contracts and deterministic policy enforce risk/model/effort/dependencies/
+ownership/resources/retry bounds. QA has a separate recommendation, consequence
+risk floor and independently observed reviewer. Phi-4 remains the experimental
+backbone; this router does not select forecasts, trades or portfolio positions.
+
+The configurable map is economical=gpt-6-luna/medium,
+standard=gpt-6.1-sol/medium, advanced=gpt-6-astra/high. Actual bootstrap execution
+was verified from local runtime metadata; inventory is checked afresh and
+required unavailable tiers block. Reasoning is separate from identity.
+Signed cache/ledger plus revision-sensitive approval support offline operation.
+The explicit task_router helper supplies existing-tool handoffs; it does not
+intercept every spawn or replace external permission enforcement. CLI GPU tasks
+block without a trusted external approval integration; established systems GPU
+execution and shared lock remain authoritative. No new framework/dependencies.
+
+See docs/routing/USAGE.md for commands/rollback, INTERFACES.md for contracts,
+CODEX_CAPABILITIES.md for invocation limits, FASTINO_API.md for verified API,
+BENCHMARK.md for cost accounting and QA.md for final scoped independent review.
+No live Fastino inference or actual cost savings is established.
+
+## Active Litecoin proof of concept
+
+New independently versioned representation: [60-day five-minute history](experiments/LTC_HISTORY_60D.md).
+`highres_contracts.py`, `coinbase_highres.py`, `highres_features.py` and
+`highres_model.py` preserve the hourly workflow as a separate comparison.
+The new layout has 880 buckets, 17,600 flattened value/mask coordinates, a
+100,629,504-parameter encoder, and exactly two frozen Phi-4 input tokens.
+This milestone authorizes ingestion and bounded feasibility only, not a long fit.
+
+Preserved hourly specification: docs/experiments/LTC_ONLY.md, immutable cache
+`data/coinbase-ltc` and separate `runs/ltc-*` artifacts. Its prior coverage and
+results remain historical evidence. The active five-minute representation uses
+its separately audited `data/coinbase-ltc-5m` cache and versioned feature store;
+insufficient coverage blocks fitting and requires proposed revised boundaries.
+No venue or quote substitution, forward filling,
+invented candles or BTC/ETH-derived features. Reuse exact endpoints and assumed
+close+60-second publication availability, recording that it is unobserved.
+
+Fit January2023–June2024; development July–September2024; calibration October–
+December2024; validation January–June2025. Labels must mature strictly before
+each cutoff. July–December2025 final holdout remains unavailable to fitting,
+calibration, early stopping, selection and scoring.
+
+First audit data, then evaluate zero-return, volatility intervals, ridge and a
+compact numerical model on identical eligible validation events. Report point
+error, proper quantile/interval scores, coverage and width, with paired calendar
+time blocks for overlapping horizons. Preserve raw and calibrated predictions.
+
+Preserved earlier frozen-Phi-4 comparison: A compresses Litecoin history into one context
+token; B retains a small ordered timescale sequence with explicit temporal
+identity. Query tokens do not recover discarded information; A has no attention
+over multiple original historical positions. Keep inputs, heads, chronology and
+optimization matched where practical, gradients through the frozen backbone,
+no generation cache/no detach. Historical memory/gradient probes are not forecast
+skill evidence; a systems-owned approved locked LTC packing probe must pass
+before the bounded real forecasting fit. No additional adaptation before review.
+
+Separate implementation correctness, interval calibration, out-of-sample forecast
+skill and incremental Phi-4 value. No profitability or other-coin generalization
+claims. The old BTC/ETH metrics answer none of these Litecoin questions.
+
+### Structured DNS development diagnostics
+
+Policy5 adds only optional validated inspect_dns capability metadata, a pinned
+fixed DNS resolver and execute-operation in the existing helper. No new hierarchy.
+Text-only requests keep prior conservative risk inference. Fixed operations
+receive no agent handoff and cannot carry code/tools, writes, secret/configuration
+changes, mixed subtasks or GPU actions. All recommendation sources and execution
+revalidate capability/schema/source digest and existing guards. Independent code
+review passed279 focused checks; see routing/QA_STRUCTURED_DNS.md and
+routing/STRUCTURED_OPERATIONS.md. Operation routing model metadata is separate
+from actual execution, which uses no LLM. No forecasting/data/backbone changes.
+
+
+## Position-free identity-aware asset sets (separate experimental configuration)
+
+Implementation specification: [ASSET_SET_POSITION_FREE.md](experiments/ASSET_SET_POSITION_FREE.md).
+The preserved single-asset causal model and selected39/latest352 checkpoints are
+unchanged. New `AssetSetPhi4Model` has rank0 (frozen) and rank8 Q/K-LoRA variants;
+configuration examples are `configs/asset-set-position-free-frozen.json` and
+`configs/asset-set-position-free-qk-lora8.json`. No real fitting or dataset readiness
+is implied by implementation/synthetic checks.
+
+Each token is one asset's own unchanged 880-bucket/17600-input history, passed
+through the shared exact100629504-parameter encoder, plus a persistent venue/product
+identity and tokenwise LayerNorm. The asset slot is never identity. Unknown active
+identities fail; `-1` is unavailable padding. There is no global query/pooling,
+asset-position embedding, peer token duplication or old three-scale embedding.
+
+The installed Transformers4.51.3 Phi3Model has40 layers and fused Q/K/V projections:
+Q[0:5120], K[5120:6400], V[6400:7680], 40Qheads/10KVheads, head128. A local manual
+layer path reuses frozen projections/norms/MLP/residuals with explicit full SDPA
+`is_causal=False`, availability-only keys and no rotary calls. Original native
+forward/mask/rotary methods and global libraries are unchanged. Safe all-masked
+rows have no supervised update. Every available token may attend to all available
+tokens including itself. Future-label validity never selects context.
+
+Rank8 adapters add independent FP32 low-rank Q/K deltas only; alpha8, dropout0,
+Kaiming A/zero B initialization, no V/O deltas. Pretrained NF4 double-quantized
+BF16-compute weights remain frozen. This changes Phi-4's pretrained computation;
+forecast skill and cross-asset transfer are hypotheses requiring later experiments.
+
+Shared heads emit mean and raw variance for3h/24h/168h. Variance is softplus(rho)
+plus floor1e-4 in standardized target units; sigma is predictive deviation. The
+reviewed point/uncertainty gradient separation is preserved. New strict optimizer
+handling adds identity/token-norm/adapters to encoder's3e-4 group, mean3e-4,
+variance1e-4, CPU AdamW with native GPU gradient accumulation and separate clipping.
+Checkpoints include registry/config, all custom weights/adapters, complete moments,
+RNG, fit-only preprocessing/scales and explicit sampler/progress; missing components
+fail instead of initialization. Expected pinned revision and actually observed
+revision are recorded separately; actual weights require integrity preflight.
+
+Future synchronized sampling is by common hourly close-anchor T, with inputs
+assumed available by T+60s. This is not the existing independent row-balanced
+pooled sampler; it is not implemented as a real-data training path here. All assets
+share fit/development/calibration/validation boundaries; final holdout remains
+untouched. See [ASSET_SET_SYNCHRONIZED_CONTRACT.md](ASSET_SET_SYNCHRONIZED_CONTRACT.md).
+
+Actual synthetic feasibility and independent artifact QA passed on2026-10-20 for
+microbatch1/N2 in both rank0 and QK-rank8 variants. Six optimizer updates, exact
+checkpoint prediction reload and unchanged frozen fingerprints were recorded.
+Peak sampled conservative device use10372MiB<11100; post-load105.448s<600. N4 was
+declined by conservative projection;N8/N12 untested, not proven infeasible.
+The one-session authorization is consumed. No real forecasting fit or skill claim.
+See [results](ASSET_SET_GPU_RESULTS.md), [independent QA](QA_ASSET_SET_GPU_RESULTS.md),
+[reproduction](ASSET_SET_REPRODUCE.md), and [later matched plan](ASSET_SET_EXPERIMENT_PLAN.md).
+
+A separate opt-in `CheckpointedAssetSetPhi4Model` in
+`crypto_predictor/asset_set_checkpointed.py` applies nonreentrant per-layer
+activation checkpointing with RNG preservation. Original model files and
+configuration behavior remain unchanged. Each recomputation binds its exact
+layer and adapter; masks, full attention, no asset RoPE, precision, parameters,
+optimizer and gradient separation are preserved. Checkpoints strictly save the
+execution mode as `activation_checkpointing: enabled|disabled`; missing or
+incompatible metadata is rejected, with no implicit migration of old artifacts.
+The two `*-checkpointed.json` examples select this class explicitly.
+
+CPU equivalence and independent model review passed; this establishes execution
+correctness on fixtures, not quantized GPU memory savings. Memory measurement
+uses the original headroom function and pre-warmup/pre-gradient baseline, with
+11100MiB whole-device cap and3s freshness unchanged. Saved-storage inventories
+are numeric reference unions, not live activation peaks. CPU AdamW masters/states
+and fixed native gradient sizes must not be counted as N-dependent activations.
+New systems-code and actual GPU evidence require separate independent approval;
+see `runs/asset-set-memory-v1/INTERFACES.md` and
+[model QA](QA_ASSET_SET_CHECKPOINTED.md). No real-data fitting is authorized.
+
+The separately authorized checkpointed GPU session and independent artifact review
+now passed at B1/N2 for both ranks. Whole-device peaks10186/10228MiB; old-rule N4
+requirements including512MiB spare12870/12912MiB still exceed11100. N8/N12 were
+not attempted. Checkpointing remains selectable, not a promoted default or proof
+of twelve-asset feasibility. Full saved custom weights, AdamW state and RNG match
+the original after two updates; no forecasting fit occurred. Baseline drift and
+measurement overhead limit causal memory/performance attribution. See
+[checkpointed results](ASSET_SET_MEMORY_RESULTS.md) and
+[independent review](QA_ASSET_SET_MEMORY_RESULTS.md).

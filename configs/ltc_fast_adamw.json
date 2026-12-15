@@ -1,0 +1,62 @@
+{
+  "status": "user_approved_constant_adamw_pending_scoped_QA",
+  "representation": "ltc-5m-history-60d-v1",
+  "seed": 7,
+  "microbatch": 1,
+  "effective_batch": 256,
+  "fit_origins": 13116,
+  "fit_feature_rows": 13119,
+  "excluded_no_mature_targets": 3,
+  "updates": 52,
+  "final_update_origins": 60,
+  "final_update_valid_cells": 178,
+  "development_rows": 2205,
+  "development_updates": [
+    0,
+    13,
+    26,
+    39,
+    52
+  ],
+  "calibration_rows": 2204,
+  "validation_origins": 4176,
+  "optimizer": {
+    "type": "AdamW",
+    "learning_rates": {
+      "encoder": 0.0003,
+      "mean": 0.0003,
+      "variance": 0.0001
+    },
+    "weight_decay": 0.0001,
+    "foreach": false,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "variance_floor": 0.0001,
+  "uncertainty_weight": 1.0,
+  "train_dev_cap_seconds": 6300,
+  "overall_cap_seconds": 8400,
+  "checkpoint_every_updates": 1,
+  "checkpoint_roundtrip_equivalents_budget": 65,
+  "loading_preflight_seconds": 146.5,
+  "evidence_seconds": 120,
+  "probe_manifest": ".worktrees/systems/runs/ltc-highres/probe-real/manifest.json",
+  "data_version": "b5d878af98fd44049d3b96d1c584000e5bf2b383e2f8b0c803712533e3db4a72",
+  "layout_hash": "e62f4c9fe06977b8818bf40c8d43c688167979ac5246ed74f1226038e5276636",
+  "preprocessing_hash": "ba768a8dd60f8562e8bba3ce6e70b5513e8ed08d56f8008fc44af99b6e94ed4f",
+  "comparison": "canonical new five-minute targets; separate archived-prediction replay, not reused old metrics",
+  "minimum_preload_free_mib": 11100,
+  "minimum_first_update_free_mib": 512,
+  "maximum_total_device_mib": 11100,
+  "memory_accounting": "total_minus_actual_free_including_reserved",
+  "memory_backend": "gpu_accumulated_cpu_adamw_fp32_v1",
+  "allocator_non_torch_margin_mib": 128,
+  "experiment_version": "ltc-full-constant-adamw-v1",
+  "selection_minimum_delta": 0.0,
+  "initial_checkpoint_eligible": true,
+  "selection_tie_break": "earliest",
+  "scheduler": null
+}

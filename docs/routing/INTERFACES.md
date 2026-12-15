@@ -25,7 +25,7 @@ Implementation contracts (all stdlib, dictionaries for persisted records):
   enforce(task,decision,config,context)->dict approved route or RouteBlocked.
   Context is overseer-trusted: project_root, registered_worktrees, active
   assignments [{task_id,owner,worktree,components,gpu}], completed_tasks,
-  available_models [model IDs], max_workers, gpu_busy, gpu_launcher_approved.
+  available_models [model IDs], available_model_efforts {model: [efforts]}, max_workers, gpu_busy, gpu_launcher_approved.
   Output includes task/risk, suggested/effective execution and QA tiers, minimum
   QA tier, model/effort, execution, specialist, escalation, override_reasons,
   unchanged permissions marker; no shell or autonomous permission upgrades.
